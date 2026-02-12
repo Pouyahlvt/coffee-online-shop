@@ -84,13 +84,13 @@ export const Navbar = ({data}) => {
               </span>
             </h1>
             <div
-              className={`bg-[#382206] mx-5  w-[90%] h-fit ${drop !== null && drop === item.id ? "mt-5 min-h-[calc(100%+10px)]" : ""} transition-all duration-200 ease-in-out`}>
+              className={`bg-[#382206] mx-5  w-[90%] h-fit ${drop !== null && drop === item.id ? "mt-2 min-h-[calc(100%+10px)]" : ""} transition-all duration-200 ease-in-out`}>
               {drop !== null &&
                 drop === item.id &&
                 item.dropDown.map((item) => (
                   <a
                     href="#"
-                    className={`flex text-[1rem] w-fit px-2 transition-all duration-200 ease-in-out hover:translate-x-1.5 hover:text-2xl text-xl text-[#ac866d] font-sans`}>
+                    className={`flex text-[1rem] h-5 py-3 w-fit px-2 transition-all duration-200 ease-in-out hover:translate-x-1.5 hover:-translate-y-1 hover:text-[1.3rem] text-[#ac866d] font-sans`}>
                     {item}
                   </a>
                 ))}
