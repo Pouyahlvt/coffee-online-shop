@@ -3,18 +3,16 @@ import { User } from "../../helper/User";
 import { ShoppingBag } from "../../helper/shopBag";
 import { SearchIcon } from "../../helper/searchIcon";
 
-
-
-export const Navbar = ({data}) => {
+export const Navbar = ({ data }) => {
   const [Ismenu, setIsMenu] = useState(false);
   const [searching, setSearching] = useState(false);
   const [OnMenu, setOnMenu] = useState(null);
   const [drop, setDrop] = useState(null);
 
-
   return (
-    <>
-      <div className="fixed flex items-center top-3 inset-0 mx-auto w-[97%] h-25 bg-[#ffffff88] border-0 rounded-2xl">
+    <div
+      className={`flex transition-all duration-300 ease-in-out mb-3 w-full h-auto bg-[#ac866d] `}>
+      <div className="fixed flex items-center top-3 inset-0 mx-auto w-[97%] h-25 bg-[#ffffff88] z-50 backdrop-blur-sm border-0 rounded-2xl">
         <button className="flex h-full ml-2 w-fit">
           <img
             className="w-20 h-20 my-auto transition-all duration-500 ease-in-out hover:rotate-30"
@@ -62,13 +60,16 @@ export const Navbar = ({data}) => {
         className={`fixed top-30 right-0 h-full mb-2 w-[40%] max-lg:w-[50%]
           bg-[#382206] text-[#ac866d] border-0 rounded-2xl
           transform transition-transform duration-500 ease-in-out 
-          ${Ismenu ? "translate-x-0 mr-5 max-lg:mr-4 shadow-2xl/50" : "translate-x-full"}`}>
+          ${Ismenu ? "translate-x-0 mr-5 max-lg:mr-4 shadow-2xl/50" : "translate-x-full"} z-100`}>
         {data.map((item) => (
           <div>
             <h1
               key={item.id}
-              onClick={() =>
+              onClick={(e) => {
+                e.preventDefault()
                 drop === item.id ? setDrop(null) : setDrop(item.id)
+              }
+                
               }
               onMouseEnter={() => setOnMenu(item.id)}
               onMouseLeave={() => setOnMenu(null)}
@@ -88,7 +89,9 @@ export const Navbar = ({data}) => {
               {drop !== null &&
                 drop === item.id &&
                 item.dropDown.map((item) => (
-                  <a
+                  <a onClick={(e) => {
+                    e.preventDefault()
+                  }}
                     href="#"
                     className={`flex text-[1rem] h-5 py-3 w-fit px-2 transition-all duration-200 ease-in-out hover:translate-x-1.5 hover:-translate-y-1 hover:text-[1.3rem] text-[#ac866d] font-sans`}>
                     {item}
@@ -98,6 +101,6 @@ export const Navbar = ({data}) => {
           </div>
         ))}
       </div>
-    </>
+    </div>
   );
 };

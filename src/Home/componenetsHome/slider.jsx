@@ -1,10 +1,23 @@
 import { useState, useEffect } from "react";
+import { motion } from "framer-motion";
 
-export const Slider = ({ slider }) => {
+
+console.debug(motion);
+
+export const Slider = ({slider}) => {
   const [currentSlide, setCurrentSlide] = useState(0);
+  const [completed , setCompleted] = useState(false)
+
 
   const nextslide = () => {
-    setCurrentSlide((prev) => (prev === slider.length - 1 ? 0 : prev + 1));
+    setCurrentSlide((prev) => {
+      if(prev === slider.length - 1) {
+        setCompleted(true)
+        return 0;
+      }
+
+      return prev + 1;
+    });
   };
 
   const preSlide = () => {
@@ -16,16 +29,31 @@ export const Slider = ({ slider }) => {
   };
 
   useEffect(() => {
+    //Show Every one slide for one time.
+    if(completed){
+      return;
+    }
+
     const interval = setInterval(() => {
       nextslide();
-    }, 6000);
+    }, 3500);
     return () => {
       clearInterval(interval);
     };
-  });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [completed, currentSlide]);
+
+  const transSlide = currentSlide * 100;
 
   return (
-    <div>
+    <motion.div
+      initial={{ opacity: 0, y: -30 }}
+      whileInView={{
+        opacity: 1,
+        y: 0,
+        transition: { delay: 0.1, duration: 0.6 },
+      }}
+      viewport={{ once: 1, amount: 0.01 }}>
       <div className="flex justify-center mt-35 w-[95%] mx-auto h-fit ">
         <button
           onClick={() => preSlide()}
@@ -33,12 +61,11 @@ export const Slider = ({ slider }) => {
           ⟨
         </button>
         <div
-          className={`static flex w-[80%] h-[70vh] border-0 rounded-xl overflow-hidden  shadow-2xl/50`}>
-          <img
-            className="w-full h-full object-cover bg-cover"
-            src={slider[currentSlide].URL}
-            alt={slider[currentSlide].title}
-          />
+        
+          className={`w-[80%] h-[70vh] flex border-0 overflow-hidden rounded-xl  transitioin-all duration-200 ease-in-out shadow-2xl/50`}>
+            {slider.map((items)=> (
+              <img className={`w-full h-full object-cover overflow-hidden shrink-0 transition-all duration-300 ease-in-out will-change-transform`} style={{transform: `translateX(-${transSlide}%)`} } src={items.URL} alt={items.title} />
+            ))}
         </div>
         <button
           onClick={() => nextslide()}
@@ -53,9 +80,9 @@ export const Slider = ({ slider }) => {
             onClick={() => {
               goToSlide(index);
             }}
-            className={`${currentSlide === index ? "bg-[#382206]" : ""} cursor-pointer w-3 h-3 mt-7 border-2 border-[#382206] rounded-full transition-all duration-100 ease-in hover:bg-[#382206]`}></div>
+            className={`${currentSlide === index ? "bg-[#382206]" : ""} cursor-pointer w-3 h-3 mt-7 border-2 border-[#382206] rounded-full transition-all duration-100 ease-in hover:bg-[#6f4e37]`}></div>
         ))}
       </div>
-    </div>
+    </motion.div>
   );
 };
