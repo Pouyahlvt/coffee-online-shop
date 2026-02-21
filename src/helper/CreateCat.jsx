@@ -11,10 +11,10 @@ export const CategoryMaker = ({
       <DisappearDivScale
         className={`grid overflow-hidden cursor-pointer border-0 rounded-2xl w-[48%] h-full mt-4 ${lOr === "left" ? "ml-0" : "ml-auto"} shadow-2xl/50`}>
         <div 
-        onMouseEnter={(e) => {e.preventDefault() , setMouseOn("Tea")}}
+        onMouseEnter={(e) => {e.preventDefault() , setMouseOn(text)}}
         onMouseLeave={(e) => {e.preventDefault() , setMouseOn(null)}}
         className={`flex overflow-hidden cursor-pointer border-0 rounded-2xl w-full h-full ml-0 shadow-2xl/20 
-        active:scale-98 transition-all duration-200 ease-in-out bg-[URL("./image Slider/gradient.png")]`}>
+        active:scale-98 transition-all duration-200 ease-in-out bg-linear-to-br from-[#ac866d] via-[#6f4e37] to-[#382206]`}>
            {/* <img
               className="w-full h-full relative col-start-1 row-start-1 object-cover "
               src="./image Slider/gradient.png"
@@ -27,7 +27,7 @@ export const CategoryMaker = ({
             <div className="absolute w-40 h-40 bg-[#382206] border-0 rounded-xl rotate-x-50 rotate-z-45"></div>
             <div
               className={`absolute w-40 h-40 overflow-hidden bg-[#6f4e37] border-0 rounded-xl rotate-x-50 rotate-z-45
-               ${mouseOn === "Tea" ? "mb-10" : 'mb-6'} transition-all duration-300 ease-out`}>
+               ${mouseOn === text ? "mb-12" : 'mb-6'} transition-all duration-300 ease-out`}>
               <img className="w-full h-full object-cover" src={URL} alt="Image" />
             </div>
           </div>

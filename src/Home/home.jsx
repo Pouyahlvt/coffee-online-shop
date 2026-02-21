@@ -5,16 +5,16 @@ import { Category } from "./componenetsHome/category.jsx";
 import { Products } from "./componenetsHome/Products.jsx";
 
 export const Home = () => {
-
   return (
-    <div className="bg-[#ac866d] min-h-screen">
+    <div
+      className="bg-[#6f4e37] min-h-screen">
       {<Navbar data={MenuData} />}
 
       {<Slider slider={dataSlider} />}
 
       {<Category />}
 
-      {<Products/>}
+      {<Products />}
     </div>
   );
 };
