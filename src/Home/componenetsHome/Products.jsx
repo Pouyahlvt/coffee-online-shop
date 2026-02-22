@@ -77,9 +77,7 @@ export const Products = () => {
               }}
               // ${curPage === index + 1 ? "bg-zinc-700" : "bg-[#382206]"}`}
               className={`text-2xl text-[#ac866d] flex justify-center items-center cursor-pointer font-semibold border-2 border-[#382206] rounded-full mx-2 w-10 h-10 ${curPage === index + 1 ? "bg-[#6f4e37]" : ""}`}>
-              <div className={`w-${ curMouse === index + 1 ? "full" : "0"} h-${curMouse === index + 1 ? "full" : "0"}  border-0 rounded-full flex justify-center items-center bg-[#382206] transition-all duration-200 ease-in-out`}>
-                <p className={` ${(curMouse === index + 1) ? "text-[#ac866d]" : "text-[#382206]"}`}>{index + 1}</p>
-              </div>
+                {index + 1}
             </button>
           ))}
           <button
