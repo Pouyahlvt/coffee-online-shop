@@ -17,7 +17,7 @@ export const CategoryMaker = ({
         onMouseDown={() => {setClickOn(text) , setMouseOn(null)}}
         onMouseUp={() => {setClickOn(null) , setMouseOn(text)}}
         className={`flex overflow-hidden cursor-pointer border-0 rounded-2xl w-full h-full ml-0 shadow-2xl/20 
-         transition-all duration-200 ease-in-out bg-[URL("./image Slider/gradient.png")]`}>
+         transition-all duration-200 ease-in-out bg-linear-to-br from-[#ac866d] via-[#6f4e37] to-[#382206]`}>
            {/* <img
               className="w-full h-full relative col-start-1 row-start-1 object-cover "
               src="./image Slider/gradient.png"

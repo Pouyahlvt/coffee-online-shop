@@ -1,9 +1,9 @@
-import imageOne from "../../public/image Slider/image-coffe-1.jpg";
-import imageTwo from "../../public/image Slider/image-coffe-2.jpg";
-import imageThree from "../../public/image Slider/image-coffe-3.jpg";
-import imageFour from "../../public/image Slider/image-coffe-4.jpg";
-import imageFive from "../../public/image Slider/image-coffe-5.jpg";
-import imageSix from "../../public/image Slider/image-coffe-6.jpg";
+import imageOne from "/image Slider/image-coffe-1.jpg";
+import imageTwo from "/image Slider/image-coffe-2.jpg";
+import imageThree from "/image Slider/image-coffe-3.jpg";
+import imageFour from "/image Slider/image-coffe-4.jpg";
+import imageFive from "/image Slider/image-coffe-5.jpg";
+import imageSix from "/image Slider/image-coffe-6.jpg";
 
 
 export const MenuData = [

@@ -93,7 +93,7 @@ export const Navbar = ({ data }) => {
                     e.preventDefault()
                   }}
                     href="#"
-                    className={`flex text-[1rem] h-5 py-3 w-fit px-2 transition-all duration-200 ease-in-out hover:translate-x-1.5 hover:-translate-y-1 hover:text-[1.3rem] text-[#ac866d] font-sans`}>
+                    className={`flex text-[1rem] h-5 py-0 mt-1 w-fit px-2 transition-all duration-200 ease-in-out hover:translate-x-1.5 hover:-translate-y-1 hover:text-[1.3rem]  text-[#ac866d] font-sans`}>
                     {item}
                   </a>
                 ))}

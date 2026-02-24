@@ -18,7 +18,7 @@ export const Category = () => {
              rounded-2xl active:scale-98 transition-all duration-200 ease-in-out">
           <img
             className={`col-start-1 row-start-1 w-full h-full object-cover transition-all duration-[3s] ease-out hover:scale-120`}
-            src="./image Slider/image-coffe-6.jpg"
+            src="/image Slider/image-coffe-6.jpg"
             alt=""
           />
           <h2 className="col-start-1 row-start-1 absolute tracking-tighter ml-15 mt-10 text-7xl font-bold text-[#382206] ">
@@ -27,19 +27,19 @@ export const Category = () => {
         </div>
       </DisappearDivScale>
       <div className="flex mt-10 mx-auto w-[95%] h-70">
-        <CategoryMaker text={"Tea"} URL="./public/image Slider/tea-cup.png" />
+        <CategoryMaker text={"Tea"} URL="/image Slider/tea-cup.png" />
         <CategoryMaker
           text={"Choklate"}
           lOr="Right"
-          URL="./public/image Slider/chocklate.png"
+          URL="/image Slider/chocklate.png"
         />
       </div>
       <div className="flex mt-10 mx-auto w-[95%] h-70">
-        <CategoryMaker text={"Candy"} URL="./public/image Slider/candy.jpg" />
+        <CategoryMaker text={"Candy"} URL="/image Slider/candy.jpg" />
         <CategoryMaker
           text={"Stof"}
           lOr="Right"
-          URL="./public/image Slider/mokapot.png"
+          URL="/image Slider/mokapot.png"
         />
       </div>
     </div>
