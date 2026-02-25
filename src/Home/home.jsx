@@ -3,6 +3,8 @@ import { Navbar } from "./componenetsHome/navbar.jsx";
 import { Slider } from "./componenetsHome/slider.jsx";
 import { Category } from "./componenetsHome/category.jsx";
 import { Products } from "./componenetsHome/Products.jsx";
+import { Footer } from "./componenetsHome/footer.jsx";
+
 
 export const Home = () => {
   return (
@@ -15,6 +17,8 @@ export const Home = () => {
       {<Category />}
 
       {<Products />}
+
+      {<Footer />}
     </div>
   );
 };
