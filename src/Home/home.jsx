@@ -9,7 +9,7 @@ import { Footer } from "./componenetsHome/footer.jsx";
 export const Home = () => {
   return (
     <div
-      className="bg-[#6f4e37] min-h-screen">
+      className="w-full bg-[#6f4e37] ">
       {<Navbar data={MenuData} />}
 
       {<Slider slider={dataSlider} />}

@@ -4,7 +4,7 @@ import { Globe } from "../../helper/Globe";
 
 const Information = ({
   text = "Hi this is a bug fix it !!!!!",
-  divClass = "flex ml-10 items-center my-2",
+  divClass = "flex ml-10 max-sm:ml-5 items-center my-2",
   textSize = "xl",
   icon,
   onClick = (e) => e.preventDefault(),
@@ -14,7 +14,7 @@ const Information = ({
       {icon}
       <p
         onClick={onClick}
-        className={`ml-5 text-[#ac866d] text-${textSize} font-sans cursor-pointer`}>
+        className={`ml-5 text-[#ac866d] text-${textSize} max-sm:text-sm max-sm:break-all font-sans cursor-pointer`}>
         {text}
       </p>
     </div>
@@ -23,15 +23,16 @@ const Information = ({
 
 export const Footer = () => {
   return (
-    <div className="w-full h-[70vh] border-t-2 bg-[#382206] border-[#ac866d] mt-15 ">
-      <div className={`w-full flex h-2/3 `}>
+    <div className="w-full h-[70vh] max-sm:h-fit border-t-2 bg-[#382206] border-[#ac866d] mt-15 pb-4">
+      <div className={`w-full flex h-2/3 max-sm:h-fit `}>
         <div className="w-[65%] h-full pt-10">
-          <p className="ml-5 text-4xl text-[#ac866d] font-sans font-light tracking-tight">
+          <p className="ml-7 text-4xl max-sm:text-2xl text-[#ac866d] font-sans font-light tracking-tight">
             Contacts
           </p>
+          {/* New York City, and stretches from 59th Street to 110th Street, between Fifth Avenue . */}
           {
             <Information
-              text="New York City, and stretches from 59th Street to 110th Street, between Fifth Avenue ."
+              text="Ounvare Qom !"
               icon={<Icon.LocationIcon size="20px" />}
             />
           }
@@ -61,7 +62,7 @@ export const Footer = () => {
           }
         </div>
         <div className="w-[35%] h-full pt-10">
-          <p className="ml-5 text-4xl text-[#ac866d] font-sans font-light tracking-tight">
+          <p className="ml-5 text-4xl max-sm:text-2xl text-[#ac866d] font-sans font-light tracking-tight">
             Social Media
           </p>
           {
@@ -84,17 +85,17 @@ export const Footer = () => {
           }
         </div>
       </div>
-      <div className="w-full h-1/3 flex pt-3">
+      <div className="w-full h-1/3 max-sm:h-fit flex pt-3">
         <div className="w-[60%]">
-          <p className="ml-7 -mt-5 mb-5 text-4xl text-[#ac866d] font-sans font-light tracking-tighter">
+          <p className="ml-7 -mt-5 mb-5 text-4xl max-sm:text-2xl text-[#ac866d] font-sans font-light tracking-tighter">
             About Me
           </p>
           {<Information text="Linked In Page" icon={<Linkedin />} />}
           {<Information text="Github" icon={<Icon.GithubIcon size="20px" />} />}
-        </div>
-        <div className="w-[40%]">
-          {<Information text="@Pouya-Halavat" icon={<Icon.InstagramIcon size="20px" />} />}
           {<Information text="pouyahalavat@gmail.com" icon={<Icon.EmailIcon size="20px" />} />}
+        </div>
+        <div className="w-[40%] pt-8 max-sm:pt-6">
+          {<Information text="@Pouya-Halavat" icon={<Icon.InstagramIcon size="20px" />} />}
           {<Information text="PouyaPortfolio.com" icon={<Globe />} />}
         </div>
       </div>

@@ -54,22 +54,21 @@ export const Slider = ({slider}) => {
         transition: { delay: 0.1, duration: 0.6 },
       }}
       viewport={{ once: 1, amount: 0.01 }}>
-      <div className="flex justify-center mt-35 w-[95%] mx-auto h-fit ">
+      <div className="flex justify-center mt-35 w-[95%] max-lg:w-full mx-auto h-fit ">
         <button
           onClick={() => preSlide()}
-          className="absulote cursor-pointer h-fit w-fit text-6xl my-auto mr-7 text-[#382206] hover:scale-105 transition-all duration-200 ease-in-out active:scale-95">
+          className=" cursor-pointer h-fit w-fit text-6xl max-sm:text-4xl my-auto mr-7 max-sm:-mr-17 z-10  text-[#382206] hover:scale-105 transition-all duration-200 ease-in-out active:scale-95">
           ⟨
         </button>
         <div
-        
-          className={`w-[80%] h-[70vh] flex border-0 overflow-hidden rounded-xl  transitioin-all duration-200 ease-in-out shadow-2xl/50`}>
+          className={`w-[80%] max-sm:w-full h-[70vh] max-md:h-80 max-sm:h-[30vh] flex border-0 overflow-hidden rounded-xl max-sm:rounded-none transitioin-all duration-200 ease-in-out shadow-2xl/50`}>
             {slider.map((items)=> (
               <img className={`w-full h-full object-cover overflow-hidden shrink-0 transition-all duration-300 ease-in-out will-change-transform`} style={{transform: `translateX(-${transSlide}%)`} } src={items.URL} alt={items.title} />
             ))}
         </div>
         <button
           onClick={() => nextslide()}
-          className=" cursor-pointer h-fit w-fit text-6xl my-auto ml-7 text-[#382206] hover:scale-105 transition-all duration-200 ease-in-out active:scale-95">
+          className=" cursor-pointer h-fit w-fit text-6xl max-sm:text-4xl my-auto ml-7 max-sm:-ml-16  z-10 text-[#382206] hover:scale-105 transition-all duration-200 ease-in-out active:scale-95">
           ⟩
         </button>
       </div>

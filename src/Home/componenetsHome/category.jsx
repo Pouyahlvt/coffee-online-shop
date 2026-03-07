@@ -6,7 +6,7 @@ export const Category = () => {
     <div className="pt-25 w-full min-h-screen bg-transparent">
       <DisappearDivY amount={0.8}>
         <div className="w-full py-7 flex justify-center">
-          <h2 className="font-semibold text-6xl text-[#382206]">
+          <h2 className="font-semibold text-6xl max-sm:text-5xl text-[#382206]">
             Category
           </h2>{" "}
         </div>
@@ -14,19 +14,19 @@ export const Category = () => {
       <DisappearDivScale amount={0.2}>
         <div
           key={"Coffee"}
-          className="grid overflow-hidden cursor-pointer mt-10 mx-auto w-[95%] h-70 border-0 shadow-2xl/20
+          className="grid overflow-hidden cursor-pointer mt-10 mx-auto w-[95%] h-70 max-lg:h-50 border-0 shadow-2xl/20
              rounded-2xl active:scale-98 transition-all duration-200 ease-in-out">
           <img
             className={`col-start-1 row-start-1 w-full h-full object-cover transition-all duration-[3s] ease-out hover:scale-120`}
             src="/image Slider/image-coffe-6.jpg"
             alt=""
           />
-          <h2 className="col-start-1 row-start-1 absolute tracking-tighter ml-15 mt-10 text-7xl font-bold text-[#382206] ">
+          <h2 className="col-start-1 row-start-1 absolute tracking-tighter ml-15 max-sm:ml-5 mt-10 text-7xl font-bold text-[#382206] ">
             Coffee
           </h2>
         </div>
       </DisappearDivScale>
-      <div className="flex mt-10 mx-auto w-[95%] h-70">
+      <div className="flex max-sm:grid max-sm:gap-5 mt-10 max-sm:mt-5 mx-auto w-[95%] h-70 max-lg:h-50 max-sm:h-60">
         <CategoryMaker text={"Tea"} URL="/image Slider/tea-cup.png" />
         <CategoryMaker
           text={"Choklate"}
@@ -34,7 +34,7 @@ export const Category = () => {
           URL="/image Slider/chocklate.png"
         />
       </div>
-      <div className="flex mt-10 mx-auto w-[95%] h-70">
+      <div className="flex max-sm:grid max-sm:gap-5 mt-10 max-sm:mt-5 mx-auto w-[95%] h-70 max-lg:h-50 max-sm:h-60">
         <CategoryMaker text={"Candy"} URL="/image Slider/candy.jpg" />
         <CategoryMaker
           text={"Stof"}
