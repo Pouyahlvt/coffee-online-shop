@@ -1,0 +1,182 @@
+import { useState } from "react";
+import { motion } from "framer-motion";
+
+console.debug(motion);
+
+
+
+export const LogInPage = () => {
+  const [logIn , setlogIn] = useState(true)
+//   const wellcome = document.getElementById('Wellcome');
+// console.log(wellcome.getBoundingClientRect())
+  return (
+    // welcome section !!
+    <div className="flex w-full h-screen overflow-hidden transition-all duration-200 ">
+      <div 
+      id="Wellcome"
+      className={`grid  max-sm:hidden max-lg:w-[40%] w-[60%]
+       h-screen bg-[#6f4e37] transition-all duration-500 ease-in-out overflow-hidden`}>
+        <img
+          className="col-start-1 row-start-1 w-full h-full object-cover"
+          src="./public/image slider/gradient.png"
+        />
+        <div className="col-start-1 row-start-1 justify-center w-full h-screen">
+          <motion.img
+            initial={{ opacity: 0, y: -200 }}
+            whileInView={{
+              opacity: 1,
+              y: 0,
+              transition: { duration: 0.4, delay: 0 },
+            }}
+            viewport={{ once: 1 }}
+            className="h-70 mx-auto flex"
+            src="./public/image slider/image-beans.png"
+            alt=""
+          />
+          <motion.p
+            initial={{ opacity: 0, y: -70 }}
+            whileInView={{
+              opacity: 1,
+              y: 0,
+              transition: { delay: 0.4, duration: 0.2 },
+            }}
+            className="text-center text-6xl max-md:text-4xl font-semibold cursor-default tracking-tight text-[#ac866d]">
+            {"Wellcome again :)"}
+          </motion.p>
+          <div className="flex justify-center">
+            <motion.p
+              initial={{ opacity: 0, x: -50 }}
+              whileInView={{
+                opacity: 1,
+                x: 0,
+                transition: { duration: 0.2, delay: 0.4 },
+              }}
+              className="absolute mx-auto bottom-2 text-center text-[#ac866d] tracking-tight cursor-default">
+              Dont have an accounts ?{" "}
+              <span 
+              onClick={() => setlogIn(!logIn)}
+              className="cursor-pointer hover:border-b-2">sign up</span>
+            </motion.p>
+          </div>
+        </div>
+      </div>
+      {/* The Form Section 📝 */}
+      <motion.div
+      className={`max-sm:w-full max-lg:w-[60%] w-[40%] 
+      h-screen bg-[#ac866d]
+      transition-all duration-500 ease-in-out`}>
+        <div className="w-full h-fit flex">
+          <h1 className="mt-5 mx-auto text-4xl text-[#382206] font-semibold">
+            Log In
+          </h1>
+        </div>
+        <form action="">
+          <motion.div
+            initial={{ opacity: 0, y: -20 }}
+            whileInView={{
+              opacity: 1,
+              y: 0,
+              transition: { duration: 0.2, delay: 0 },
+            }}>
+            {
+              <InputMaker
+                type={"text"}
+                label={"Username"}
+                placeHolder={"Username or Email"}
+                id={1}
+              />
+            }
+          </motion.div>
+          <motion.div
+            initial={{ opacity: 0, y: -20 }}
+            whileInView={{
+              opacity: 1,
+              y: 0,
+              transition: { duration: 0.2, delay: 0.2 },
+            }}>
+            {
+              <InputMaker
+                label={"Password"}
+                placeHolder={"Enter your password"}
+                type={"password"}
+                id={2}
+              />
+            }
+          </motion.div>
+
+          <motion.button
+            initial={{ opacity: 0, y: -15 }}
+            whileInView={{
+              opacity: 1,
+              y: 0,
+              transition: { duration: 0.1, delay: 0.4 },
+            }}
+            onClick={(e) => {
+              e.preventDefault();
+            }}
+            className={`flex border-4 border-[#382206] rounded-md justify-center
+             text-2xl text-[#ac866d] bg-[#382206]  mt-12 w-[90%]
+              mx-auto h-12 cursor-pointer active:scale-98 
+              transition-all duration-150 ease-in-out hover:-tracking-tighter`}
+            type="submit">
+            {"Log In "}{" "}
+            <span
+              className="hover:tracking-tighter
+              transition-all duration-150 ease-in-out ml-2">
+              {":)"}
+            </span>
+          </motion.button>
+          <motion.button
+            initial={{ opacity: 0, y: -15 }}
+            whileInView={{
+              opacity: 1,
+              y: 0,
+              transition: { duration: 0.1, delay: 0.6 },
+            }}
+            onClick={(e) => {
+              e.preventDefault();
+            }}
+            className={`flex border-4 border-[#382206] rounded-md justify-center
+             text-2xl text-[#ac866d] bg-[#382206]  mt-7 w-[90%]
+              mx-auto h-12 cursor-pointer active:scale-98 
+              transition-all duration-150 ease-in-out hover:-tracking-tighter `}>
+            Log in with Google{" "}
+            <span
+              className="hover:tracking-tighter
+              transition-all duration-150 ease-in-out ml-2">
+              {":/"}
+            </span>
+          </motion.button>
+        </form>
+        <div className="flex justify-center">
+          <p className="absolute font-semibold  text-center cursor-pointer text-[#382206] tracking-tight bottom-2 ">
+            Forgot your password ?
+          </p>
+        </div>
+      </motion.div>
+    </div>
+  );
+};
+
+
+const InputMaker = ({ label, type, placeHolder, id }) => {
+  const [active, setActive] = useState(null);
+
+  return (
+    <div className="relative mt-2 pt-10">
+      <p
+        className={`absolute text-2xl text-[#382206]  w-fit px-2 
+        transition-all duration-300 ease-in-out cursor-default      
+        font-bold ${active === id ? "bottom-12 ml-7 bg-transparent" : "bottom-8 ml-10 bg-[#ac866d]"}`}>
+        {label}
+      </p>
+      <input
+        onClick={() => setActive(id)}
+        className="text-[#382206] font-semibold flex mx-auto w-[90%] h-12 pl-3 rounded-md
+        border-4 border-[#382206] focus:outline-0"
+        type={type}
+        placeholder={placeHolder}
+      />
+    </div>
+  );
+};

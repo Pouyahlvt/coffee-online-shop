@@ -8,7 +8,7 @@ export const Products = () => {
     image: "/image Slider/image-coffe-5.jpg",
   }));
 return(
-  <div className="mt-30">
+  <div className="mt-0">
   {<ProductsPage fakeProducts={fakeProducts} header="Top Sells"/>}
   </div>
 )

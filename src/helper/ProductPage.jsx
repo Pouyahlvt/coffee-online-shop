@@ -25,7 +25,7 @@ export const ProductsPage = ({fakeProducts , header = "Coffee" }) => {
   );
 
   return (
-    <div ref={topRef} className="w-full h-auto bg-[#6f4e37] flex justify-center mt-0 pt-10">
+    <div ref={topRef} className="w-full h-auto bg-[#6f4e37] flex justify-center mt-0 pt-30">
       <div className="w-[95%] h-auto">
         <div className="mt-10 mb-0 w-full h-20 mx-auto flex justify-center bg-[#ac866d] rounded-full border-b-0">
           <div className="w-full h-full bg-[#6f4e37] rounded-b-4xl border-0"></div>

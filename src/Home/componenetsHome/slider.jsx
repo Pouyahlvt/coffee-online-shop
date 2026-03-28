@@ -1,18 +1,16 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 
-
 console.debug(motion);
 
-export const Slider = ({slider}) => {
+export const Slider = ({ slider }) => {
   const [currentSlide, setCurrentSlide] = useState(0);
-  const [completed , setCompleted] = useState(false)
-
+  const [completed, setCompleted] = useState(false);
 
   const nextslide = () => {
     setCurrentSlide((prev) => {
-      if(prev === slider.length - 1) {
-        setCompleted(true)
+      if (prev === slider.length - 1) {
+        setCompleted(true);
         return 0;
       }
 
@@ -30,7 +28,7 @@ export const Slider = ({slider}) => {
 
   useEffect(() => {
     //Show Every one slide for one time.
-    if(completed){
+    if (completed) {
       return;
     }
 
@@ -62,9 +60,14 @@ export const Slider = ({slider}) => {
         </button>
         <div
           className={`w-[80%] max-sm:w-full h-[70vh] max-md:h-80 max-sm:h-[30vh] flex border-0 overflow-hidden rounded-xl max-sm:rounded-none transitioin-all duration-200 ease-in-out shadow-2xl/50`}>
-            {slider.map((items)=> (
-              <img className={`w-full h-full object-cover overflow-hidden shrink-0 transition-all duration-300 ease-in-out will-change-transform`} style={{transform: `translateX(-${transSlide}%)`} } src={items.URL} alt={items.title} />
-            ))}
+          {slider.map((items) => (
+            <img
+              className={`w-full h-full object-cover overflow-hidden shrink-0 transition-all duration-300 ease-in-out will-change-transform`}
+              style={{ transform: `translateX(-${transSlide}%)` }}
+              src={items.URL}
+              alt={items.title}
+            />
+          ))}
         </div>
         <button
           onClick={() => nextslide()}
