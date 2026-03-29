@@ -9,9 +9,12 @@ export const LogInPage = () => {
 
   return (
     <div className="flex w-full h-screen overflow-hidden transition-all duration-200 ">
+      <button className="absolute text-5xl text-[#ac866d] max-sm:text-[#382206] left-5 top-2 cursor-pointer active:scale-95 duration-200 ease-in-out">
+        ←
+      </button>
       <div
-      onMouseEnter={() => setHoverAni(false)}
-      onMouseLeave={() => setHoverAni(true)}
+        onMouseEnter={() => setHoverAni(false)}
+        onMouseLeave={() => setHoverAni(true)}
         id="Wellcome"
         className={`grid  max-sm:hidden max-lg:w-[40%] w-[60%]
        h-screen bg-[#6f4e37] transition-all duration-500 ease-in-out overflow-hidden`}>
@@ -32,17 +35,30 @@ export const LogInPage = () => {
             src="./public/image slider/image-beans.png"
             alt=""
           />
-          <motion.p
-            initial={{ opacity: 0, y: -70 }}
-            whileInView={{
-              opacity: 1,
-              y: 0,
-              transition: { delay: 0.4, duration: 0.2 },
-            }}
-            className={`text-center text-6xl max-md:text-4xl font-semibold cursor-default tracking-tight text-[#ac866d]
-            ${!hoverAni ? "animate-bounce" : ""} `}>
-            {"Wellcome again :)"}
-          </motion.p>
+          {logIn && (
+            <motion.p
+              initial={{ opacity: 0, y: -70 }}
+              whileInView={{
+                opacity: 1,
+                y: 0,
+                transition: { delay: 0.4, duration: 0.2 },
+              }}
+              className={`text-center text-6xl max-lg:text-4xl font-semibold cursor-default tracking-tight text-[#ac866d]`}>
+              {"Nice to see you again :)"}
+            </motion.p>
+          )}
+          {!logIn && (
+            <motion.p
+              initial={{ opacity: 0, y: -70 }}
+              whileInView={{
+                opacity: 1,
+                y: 0,
+                transition: { delay: 0.4, duration: 0.2 },
+              }}
+              className={`text-center text-6xl max-lg:text-4xl font-semibold cursor-default tracking-tight text-[#ac866d]`}>
+              {"Wellcome :)"}
+            </motion.p>
+          )}
           <div className="flex justify-center">
             <motion.p
               initial={{ opacity: 0, x: -50 }}
@@ -52,9 +68,7 @@ export const LogInPage = () => {
                 transition: { duration: 0.2, delay: 0.4 },
               }}
               className="absolute mx-auto bottom-2 text-center text-[#ac866d] tracking-tight cursor-default">
-              {logIn
-                ? "Dont have an accounts ? "
-                : "Already have an account ? "}
+              {"Dont have an accounts ? "}
               <span
                 onClick={() => setlogIn(!logIn)}
                 className="cursor-pointer hover:border-b-2">
@@ -122,7 +136,7 @@ export const LogInPage = () => {
                   e.preventDefault();
                 }}
                 className={`flex border-4 border-[#382206] rounded-md justify-center
-             text-2xl text-[#ac866d] bg-[#382206]  mt-12 w-[90%]
+             text-2xl max-sm:text-xl text-[#ac866d] bg-[#382206]  mt-12 max-sm:mt-7 w-[90%]
               mx-auto h-12 cursor-pointer active:scale-98 
               transition-all duration-150 ease-in-out hover:-tracking-tighter`}
                 type="submit">
@@ -144,7 +158,7 @@ export const LogInPage = () => {
                   e.preventDefault();
                 }}
                 className={`flex border-4 border-[#382206] rounded-md justify-center
-             text-2xl text-[#ac866d] bg-[#382206]  mt-7 w-[90%]
+             text-2xl max-sm:text-xl text-[#ac866d] bg-[#382206]  mt-7 w-[90%]
               mx-auto h-12 cursor-pointer active:scale-98 
               transition-all duration-150 ease-in-out hover:-tracking-tighter `}>
                 Log in with Google{" "}
@@ -155,10 +169,24 @@ export const LogInPage = () => {
                 </span>
               </motion.button>
             </form>
-            <div className="flex justify-center">
-              <p className="absolute font-semibold  text-center cursor-pointer text-[#382206] tracking-tight bottom-2 ">
-                Forgot your password ?
-              </p>
+            <div className="flex justify-center sm:hidden ">
+              <motion.p
+                initial={{ opacity: 0, x: -50 }}
+                whileInView={{
+                  opacity: 1,
+                  x: 0,
+                  transition: { duration: 0.2, delay: 0.4 },
+                }}
+                className="absolute mx-auto bottom-2 mt-5 text-center text-[#382206] tracking-tight cursor-default">
+                {logIn
+                  ? "Dont have an accounts ? "
+                  : "Already have an account ? "}
+                <span
+                  onClick={() => setlogIn(!logIn)}
+                  className="cursor-pointer hover:border-b-2">
+                  {logIn ? "Sign Up" : "Log In"}
+                </span>
+              </motion.p>
             </div>
           </>
         )}
@@ -247,7 +275,7 @@ export const LogInPage = () => {
                   e.preventDefault();
                 }}
                 className={`flex border-4 border-[#382206] rounded-md justify-center
-             text-2xl text-[#ac866d] bg-[#382206]  mt-12 w-[90%]
+             text-2xl max-sm:text-xl text-[#ac866d] bg-[#382206]  mt-12 max-sm:mt-7 w-[90%]
               mx-auto h-12 cursor-pointer active:scale-98 
               transition-all duration-150 ease-in-out hover:-tracking-tighter`}
                 type="submit">
@@ -269,7 +297,7 @@ export const LogInPage = () => {
                   e.preventDefault();
                 }}
                 className={`flex border-4 border-[#382206] rounded-md justify-center
-             text-2xl text-[#ac866d] bg-[#382206]  mt-7 w-[90%]
+             text-2xl max-sm:text-xl text-[#ac866d] bg-[#382206]  mt-7 w-[90%]
               mx-auto h-12 cursor-pointer active:scale-98 
               transition-all duration-150 ease-in-out hover:-tracking-tighter `}>
                 sign up with Google{" "}
@@ -280,6 +308,25 @@ export const LogInPage = () => {
                 </span>
               </motion.button>
             </form>
+            <div className="flex justify-center sm:hidden">
+              <motion.p
+                initial={{ opacity: 0, x: -50 }}
+                whileInView={{
+                  opacity: 1,
+                  x: 0,
+                  transition: { duration: 0.2, delay: 0.4 },
+                }}
+                className="absolute mx-auto bottom-2 mt-5 text-center text-[#382206] tracking-tight cursor-default">
+                {logIn
+                  ? "Dont have an accounts ? "
+                  : "Already have an account ? "}
+                <span
+                  onClick={() => setlogIn(!logIn)}
+                  className="cursor-pointer hover:border-b-2">
+                  {logIn ? "Sign Up" : "Log In"}
+                </span>
+              </motion.p>
+            </div>
           </>
         )}
       </motion.div>
@@ -291,10 +338,10 @@ const InputMaker = ({ label, type, placeHolder, id }) => {
   const [active, setActive] = useState(null);
 
   return (
-    <div className="relative mt-2 pt-10">
+    <div className="relative mt-2 pt-10 max-sm:pt-7">
       <p
         className={`absolute text-2xl text-[#382206]  w-fit px-2 
-        transition-all duration-300 ease-in-out cursor-default      
+        transition-all duration-300 ease-in-out cursor-default max-sm:text-xl     
         font-bold ${active === id ? "bottom-12 ml-7 bg-transparent" : "bottom-8 ml-10 bg-[#ac866d]"}`}>
         {label}
       </p>
