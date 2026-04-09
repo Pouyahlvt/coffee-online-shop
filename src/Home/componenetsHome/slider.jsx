@@ -82,7 +82,7 @@ export const Slider = ({ slider }) => {
             onClick={() => {
               goToSlide(index);
             }}
-            className={`${currentSlide === index ? "bg-[#382206]" : ""} cursor-pointer w-3 h-3 mt-7 border-2 border-[#382206] rounded-full transition-all duration-100 ease-in hover:bg-[#6f4e37]`}></div>
+            className={`${currentSlide === index ? "bg-[#382206] w-6" : "w-3"} cursor-pointer  h-3 mt-7 border-2 border-[#382206] rounded-full transition-all duration-100 ease-in ${currentSlide === index ? "" : "hover:bg-[#6f4e37]"}`}></div>
         ))}
       </div>
     </motion.div>

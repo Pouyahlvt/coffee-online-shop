@@ -334,7 +334,7 @@ export const LogInPage = () => {
   );
 };
 
-const InputMaker = ({ label, type, placeHolder, id }) => {
+export const InputMaker = ({ label, type, placeHolder, id }) => {
   const [active, setActive] = useState(null);
 
   return (

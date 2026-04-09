@@ -5,24 +5,22 @@ import { Category } from "./componenetsHome/category.jsx";
 import { Products } from "./componenetsHome/Products.jsx";
 import { Footer } from "./componenetsHome/footer.jsx";
 import { LogInPage } from "../Person/LoginPage.jsx";
-
+import { Personal } from "../Person/personal.jsx";
 
 export const Home = () => {
   return (
-    <div className="w-full bg-[#6f4e37] ">
-      {<LogInPage />}
+    <div className="bg-[#6f4e37]">
+      <Personal/>
     </div>
   );
 };
 
-{/*
+{
+  /*
       {<Navbar data={MenuData} />}
-
       {<Slider slider={dataSlider} />}
-
       {<Category />}
-
       {<Products />}
-
-      {<Footer />}  
-  */}
+      {<Footer />}{" "} 
+  */
+}
