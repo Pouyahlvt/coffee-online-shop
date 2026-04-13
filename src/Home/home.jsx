@@ -21,6 +21,6 @@ export const Home = () => {
       {<Slider slider={dataSlider} />}
       {<Category />}
       {<Products />}
-      {<Footer />}{" "} 
+      {<Footer />} 
   */
 }

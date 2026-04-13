@@ -2,31 +2,36 @@ import { Navbar } from "../Home/componenetsHome/navbar";
 import { User } from "../helper/User";
 import { MenuData } from "../Data/data";
 import * as Icons from "../helper/iconsFooter";
-import { useState } from "react";
+import { useReducer } from "react";
 import { motion } from "framer-motion";
+import { BookMarked } from "../helper/BookMarked";
 
 console.debug(motion);
 
-export const Personal = () => {
-  const [adding, setAdding] = useState(false);
-  const [addInput, setAddInput] = useState("");
-  const [hideAddress, setHideAddress] = useState(true);
-  const [addresslist, setAddressList] = useState([]);
-  let addressid = 0;
+let idc = 0;
 
-  const handleAdd = () => {
-    if (addInput === "") return;
-    setAddressList([...addresslist, { id: addressid++, address: addInput }]);
-    setAdding(false);
-    setAddInput("");
-    setHideAddress(false);
-  };
+export const Personal = () => {
+  const [person, dispatch] = useReducer(personalReducer, intiliant);
+  // const [adding, setAdding] = useState(false);
+  // const [addInput, setAddInput] = useState("");
+  // const [hideAddress, setHideAddress] = useState(true);
+  // const [addresslist, setAddressList] = useState([]);
+  // const [addressId, setAddressid] = useState(0);
+
+  // const handleAdd = () => {
+  //   if (addInput === "") return;
+  //   setAddressList([...addresslist, { id: addressId, address: addInput }]);
+  //   setAdding(false);
+  //   setAddInput("");
+  //   setHideAddress(false);
+  //   setAddressid(addressId + 1);
+  // };
 
   return (
     <div className="bg-[#6f4e37] w-full min-h-screen">
       {<Navbar data={MenuData} />}
       {/* adding section for adding location dont have map yet */}
-      {adding && (
+      {person.adding && (
         <motion.div
           initial={{ opacity: 0, y: -200 }}
           whileInView={{
@@ -44,9 +49,12 @@ export const Personal = () => {
               {"Add Your address"}
             </p>
             <input
-              onChange={(e) => {
-                setAddInput(e.target.value);
-              }}
+              onChange={(e) =>
+                dispatch({
+                  type: "set-Input",
+                  value: e.target.value,
+                })
+              }
               className="text-[#382206] font-semibold flex mx-auto w-[90%] h-12 pl-3 rounded-md
               border-4 border-[#382206] focus:outline-0"
               type="text"
@@ -62,9 +70,12 @@ export const Personal = () => {
           </div>
           <div className="flex mx-auto w-[90%]">
             <button
-              onClick={(e) => {
-                (e.preventDefault(), setAdding(false));
-              }}
+              onClick={() =>
+                dispatch({
+                  type: "adding",
+                  value: false,
+                })
+              }
               className="w-[20%] flex px-1 py-2 ml-0 mt-7  border-4 
           border-[#382206] rounded-xl cursor-pointer text-2xl text-[#382206]
           hover:bg-[#6f4e3798] transition-all duration-200 ease-in-out font-semibold
@@ -72,7 +83,17 @@ export const Personal = () => {
               {"←"} Back
             </button>
             <button
-              onClick={handleAdd}
+              onClick={() => {
+                dispatch({
+                  type: "add-address",
+                  value: person.addressInput,
+                  index: person.addressList.length,
+                }),
+                  dispatch({
+                    type: "adding",
+                    value: false,
+                  })
+              }}
               className="w-[20%] flex px-1 py-2 ml-auto mt-7  border-4 
           border-[#382206] rounded-xl cursor-pointer text-2xl text-[#382206]
           hover:bg-[#6f4e3798] transition-all duration-200 ease-in-out font-semibold
@@ -88,14 +109,14 @@ export const Personal = () => {
             <button className="my-4 ml-2 w-fit bg-transparent left-4 top-4">
               {<User />}
             </button>
-            <p className="text-xl text-[#6f4e37] font-semibold ml-4">
+            <p className="text-xl text-[#6f4e37] font-semibold ml-4 cursor-default">
               PouyaHalavat
             </p>
           </div>
           <div className="relative flex w-[95%] my-3  mx-auto items-center h-fit bg-[#ffffff90] rounded-xl">
-            <p className="ml-2 my-2">{<Icons.PhoneIcon size="30px" />}</p>
-            <p className="text-xl text-[#6f4e37] font-semibold ml-4 my-2">
-              0912 000 0000
+            <p className="ml-2 my-2">{<Icons.EmailIcon size="30px" />}</p>
+            <p className="text-xl text-[#6f4e37] font-semibold ml-4 my-2 cursor-default">
+              CoffeeShop@gmail.com
             </p>
           </div>
           <div
@@ -103,21 +124,27 @@ export const Personal = () => {
           bg-[#ffffff90] rounded-xl transition-all duration-200 ease-in-out `}>
             <div className="flex">
               <p className="ml-2 my-2">{<Icons.LocationIcon size="30px" />}</p>
-              <p className="text-xl text-[#6f4e37] font-semibold ml-4 my-2">
+              <p className="text-xl text-[#6f4e37] font-semibold ml-4 my-2 cursor-default">
                 Your address
               </p>
-              <button
-                onClick={() => setHideAddress(!hideAddress)}
-                className={`text-2xl text-[#6f4e37] font-semibold ml-auto  mr-4 ${hideAddress ? "" : "rotate-90"}
+              {person.addressList.length !== 0 && (
+                <button
+                  onClick={() =>
+                    dispatch({
+                      type: "show-address",
+                      value: !person.showAddress,
+                    })
+                  }
+                  className={`text-2xl text-[#6f4e37] font-semibold ml-auto  mr-4 ${person.showAddress ? "" : "rotate-90"}
                 transition-all duration-200 ease-in-out cursor-pointer`}>
-                {">"}
-              </button>
+                  {">"}
+                </button>
+              )}
             </div>
-            {!hideAddress && (
+            {!person.showAddress && (
               <>
-                {addresslist.map((item, i) => (
+                {person.addressList.map((item, i) => (
                   <motion.div
-                    id={item.id}
                     initial={{ opacity: 0, y: -20 }}
                     whileInView={{
                       opacity: 1,
@@ -130,11 +157,10 @@ export const Personal = () => {
                     <p className="ml-2 mt-2 text-[#382206]">{item.address}</p>
                     <button
                       onClick={() =>
-                        setAddressList(
-                          addresslist.filter((a) => {
-                            a.id !== item.id;
-                          }),
-                        )
+                        dispatch({
+                          type: "remove-address",
+                          index: item.id,
+                        })
                       }
                       className="ml-auto text-[#382206] mr-4 cursor-pointer">
                       <img
@@ -147,25 +173,115 @@ export const Personal = () => {
                 ))}
               </>
             )}
-            {addresslist.length === 0 && (
-              <p className="text-center mt-2 text-2xl font-bold text-[#382206]">
+            {person.addressList.length === 0 && (
+              <motion.p
+                initial={{ opacity: 0, y: -20 }}
+                whileInView={{
+                  opacity: 1,
+                  y: 0,
+                  transition: { duration: 0.2, delay: 0.2 },
+                }}
+                viewport={{ once: 1 }}
+                className="text-center mt-2 text-2xl font-bold text-[#6f4e37]">
                 :/
-              </p>
+              </motion.p>
             )}
             <button
-              onClick={() => setAdding(true)}
-              className="text-xl text-[#6f4e37] font-semibold ml-4 mb-2 transition-all duration-200 ease-in-out">
-              <span
-                className="text-4xl  text-[#6f4e37] font-semibold my-2 mr-2 cursor-pointer
-               hover:text-[#ac866d] transition-all duration-200 ease-in-out">
-                +
-              </span>{" "}
+              onClick={() =>
+                dispatch({
+                  type: "adding",
+                  value: true,
+                })
+              }
+              className="text-xl text-[#6f4e37] font-semibold ml-4 mb-2 *:cursor-pointer
+               hover:text-[#ac866d] transition-all duration-200 ease-in-out cursor-pointer">
+              <span className="text-4xl">+ </span>
               Add address
             </button>
           </div>
         </div>
-        <div className="w-[65%] h-[75vh] mt-30 bg-[#ffffff70]  backdrop-blur-sm ml-2 rounded-2xl"></div>
+        {/* delivery stuff section !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! */}
+        <div className="w-[65%] h-[75vh] mt-30 bg-[#ffffff70]  backdrop-blur-sm ml-2 rounded-2xl">
+          <div className="w-[95%] h-50 flex mx-auto  bg-[#ffffff90] mt-4 rounded-xl">
+            <div className="flex justify-center items-center border-4 border-[#6f4e37] my-4 w-[28%] rounded-xl bg-[#6f4e37]  ml-4 ">
+              <div className="cursor-pointer p-2">
+                <p className="text-center">Icons</p>
+                <button className="text-[#ac866d] cursor-pointer font-semibold">
+                  On Observe
+                </button>
+              </div>
+            </div>
+            <div className="flex justify-center items-center border-4 border-[#6f4e37] my-4 w-[28%] rounded-xl bg-[#6f4e37]  mx-auto ">
+              <div className="cursor-pointer p-2">
+                <p className="text-center">Icons</p>
+                <button className="text-[#ac866d] cursor-pointer font-semibold">
+                  On delivery
+                </button>
+              </div>
+            </div>
+            <div className="flex justify-center items-center border-4 border-[#6f4e37] my-4 w-[28%] rounded-xl bg-[#6f4e37]  mr-4 ">
+              <div className="cursor-pointer p-2">
+                <p className="text-center">Icons</p>
+                <button className="text-[#ac866d] cursor-pointer font-semibold">
+                  Deliveried
+                </button>
+              </div>
+            </div>
+          </div>
+          <div className="w-[95%] flex mx-auto items-center rounded-xl bg-[#ffffff90] mt-7 p-4">
+            <span>{<BookMarked width={30} height={30} />}</span>
+            <p className="text-2xl ml-4 text-[#6f4e37] font-semibold cursor-default">
+              {" "}
+              Your Book marked stuff .
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   );
+};
+
+const personalReducer = (state, action) => {
+  switch (action.type) {
+    case "set-Input":
+      return {
+        ...state,
+        addressInput: action.value,
+      };
+    case "show-address":
+      return {
+        ...state,
+        showAddress: action.value,
+      };
+    case "adding":
+      return {
+        ...state,
+        adding: action.value,
+      };
+    case "add-address":
+      return {
+        ...state,
+        addressList: [
+          ...state.addressList,
+          { id: idc++ , address: action.value },
+        ],
+      };
+    case "remove-address":
+      return {
+        ...state,
+        addressList: state.addressList.filter((i) => i.id !== action.index),
+      };
+
+    default:
+      throw new Error(`The Unhandled action : ${action.type}`);
+  }
+};
+
+
+
+const intiliant = {
+  addressList: [],
+  adding: false,
+  showAddress: false,
+  addressInput: "",
 };
