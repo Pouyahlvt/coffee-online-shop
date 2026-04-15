@@ -84,7 +84,7 @@ export const Personal = () => {
             </button>
             <button
               onClick={() => {
-                dispatch({
+                (dispatch({
                   type: "add-address",
                   value: person.addressInput,
                   index: person.addressList.length,
@@ -92,7 +92,7 @@ export const Personal = () => {
                   dispatch({
                     type: "adding",
                     value: false,
-                  })
+                  }));
               }}
               className="w-[20%] flex px-1 py-2 ml-auto mt-7  border-4 
           border-[#382206] rounded-xl cursor-pointer text-2xl text-[#382206]
@@ -103,19 +103,21 @@ export const Personal = () => {
           </div>
         </motion.div>
       )}
-      <div className="flex justify-center">
-        <div className="w-[30%] h-[75vh] mt-30 bg-[#ffffff70]  backdrop-blur-sm mr-4 rounded-2xl">
+      <div className="md:flex justify-center max-md:pb-5">
+        <div className="w-[30%] max-md:mx-auto max-md:pt-2 max-md:w-[95%] h-[75vh] mt-30 bg-[#ffffff70]  backdrop-blur-sm mr-4 rounded-2xl ">
           <div className="relative flex w-[95%] my-3  mx-auto items-center h-fit bg-[#ffffff90] rounded-xl ">
             <button className="my-4 ml-2 w-fit bg-transparent left-4 top-4">
-              {<User />}
+              {<User width={30} height={30}/>}
             </button>
-            <p className="text-xl text-[#6f4e37] font-semibold ml-4 cursor-default">
+            <p className="text-xl text-[#6f4e37] font-semibold ml-4 cursor-default break-all 
+            max-lg:text-[15px] max-md:text-xl max-sm:text-[17px]">
               PouyaHalavat
             </p>
           </div>
           <div className="relative flex w-[95%] my-3  mx-auto items-center h-fit bg-[#ffffff90] rounded-xl">
             <p className="ml-2 my-2">{<Icons.EmailIcon size="30px" />}</p>
-            <p className="text-xl text-[#6f4e37] font-semibold ml-4 my-2 cursor-default">
+            <p className="text-xl text-[#6f4e37] font-semibold ml-4 my-2 cursor-default break-all 
+            max-lg:text-[15px] max-md:text-xl max-sm:text-[17px]">
               CoffeeShop@gmail.com
             </p>
           </div>
@@ -124,7 +126,8 @@ export const Personal = () => {
           bg-[#ffffff90] rounded-xl transition-all duration-200 ease-in-out `}>
             <div className="flex">
               <p className="ml-2 my-2">{<Icons.LocationIcon size="30px" />}</p>
-              <p className="text-xl text-[#6f4e37] font-semibold ml-4 my-2 cursor-default">
+              <p className="text-xl text-[#6f4e37] font-semibold ml-4 my-2 cursor-default 
+              max-lg:text-[15px] max-md:text-xl max-sm:text-[17px]">
                 Your address
               </p>
               {person.addressList.length !== 0 && (
@@ -135,7 +138,7 @@ export const Personal = () => {
                       value: !person.showAddress,
                     })
                   }
-                  className={`text-2xl text-[#6f4e37] font-semibold ml-auto  mr-4 ${person.showAddress ? "" : "rotate-90"}
+                  className={`text-2xl  text-[#6f4e37] font-semibold ml-auto  mr-4 ${person.showAddress ? "" : "rotate-450"}
                 transition-all duration-200 ease-in-out cursor-pointer`}>
                   {">"}
                 </button>
@@ -153,8 +156,8 @@ export const Personal = () => {
                     }}
                     viewport={{ once: 1 }}
                     className="ml-2 flex pb-2">
-                    <p className="ml-2 mt-2 text-[#382206]">◈</p>
-                    <p className="ml-2 mt-2 text-[#382206]">{item.address}</p>
+                    <p className="ml-2 mt-2 text-[#382206] max-lg:text-[15px]">◈</p>
+                    <p className="ml-2 mt-2 text-[#382206] max-lg:text-[15px]">{item.address}</p>
                     <button
                       onClick={() =>
                         dispatch({
@@ -194,46 +197,128 @@ export const Personal = () => {
                 })
               }
               className="text-xl text-[#6f4e37] font-semibold ml-4 mb-2 *:cursor-pointer
-               hover:text-[#ac866d] transition-all duration-200 ease-in-out cursor-pointer">
-              <span className="text-4xl">+ </span>
+               hover:text-[#ac866d] transition-all duration-200 ease-in-out cursor-pointer 
+               max-lg:text-[18px] max-md:text-xl max-sm:text-[18px]">
+              <span className="text-4xl max-lg:text-[30px] max-md:text-4xl max-sm:text-[30px]">+ </span>
               Add address
             </button>
           </div>
         </div>
         {/* delivery stuff section !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! */}
-        <div className="w-[65%] h-[75vh] mt-30 bg-[#ffffff70]  backdrop-blur-sm ml-2 rounded-2xl">
-          <div className="w-[95%] h-50 flex mx-auto  bg-[#ffffff90] mt-4 rounded-xl">
-            <div className="flex justify-center items-center border-4 border-[#6f4e37] my-4 w-[28%] rounded-xl bg-[#6f4e37]  ml-4 ">
+        <div className="w-[65%] max-md:w-[95%] mx-auto max-md:pt-2  h-[75vh] max-sm:h-[50vh] mt-30 max-sm:mt-15 bg-[#ffffff70]  backdrop-blur-sm ml-2 rounded-2xl">
+          <div className="w-[95%] h-50 max-sm:h-30 flex mx-auto  bg-[#ffffff90] mt-4 rounded-xl">
+            <div
+              onMouseEnter={() => {
+                dispatch({
+                  type: "Hover-icons",
+                  value: "one",
+                });
+              }}
+              onMouseLeave={() => {
+                dispatch({
+                  type: "Hover-icons",
+                  value: "",
+                });
+              }}
+              className={`flex cursor-pointer justify-center items-center border-4 border-[#6f4e37] my-4
+             w-[25%] rounded-xl bg-[#6f4e37]  ml-4 `}>
               <div className="cursor-pointer p-2">
-                <p className="text-center">Icons</p>
-                <button className="text-[#ac866d] cursor-pointer font-semibold">
-                  On Observe
+                <p
+                  className={` flex justify-center mb-6 max-sm:mb-2 text-6xl max-lg:text-4xl max-md:text-6xl max-sm:text-2xl 
+                  transition-all duration-200 ease-in-out ${person.hoverIcons === "one" ? "scale-120" : ""}`}>
+                  ⏳
+                </p>
+                <button className="text-[#ac866d] max-sm:text-[12px] cursor-pointer font-semibold">
+                  Observe
                 </button>
               </div>
             </div>
-            <div className="flex justify-center items-center border-4 border-[#6f4e37] my-4 w-[28%] rounded-xl bg-[#6f4e37]  mx-auto ">
+            <div
+              onMouseEnter={() => {
+                dispatch({
+                  type: "Hover-icons",
+                  value: "two",
+                });
+              }}
+              onMouseLeave={() => {
+                dispatch({
+                  type: "Hover-icons",
+                  value: "",
+                });
+              }}
+              className="flex justify-center cursor-pointer items-center border-4 border-[#6f4e37] my-4
+             w-[25%] rounded-xl bg-[#6f4e37]  mx-auto ">
               <div className="cursor-pointer p-2">
-                <p className="text-center">Icons</p>
-                <button className="text-[#ac866d] cursor-pointer font-semibold">
-                  On delivery
+                <p
+                  className={` flex justify-center mb-6 max-sm:mb-2 text-6xl max-lg:text-4xl max-md:text-6xl max-sm:text-2xl 
+                  transition-all duration-200 ease-in-out ${person.hoverIcons === "two" ? "scale-120" : ""}`}>
+                  📦
+                </p>
+                <button className="text-[#ac866d] max-sm:text-[12px] cursor-pointer font-semibold">
+                  Delivery
                 </button>
               </div>
             </div>
-            <div className="flex justify-center items-center border-4 border-[#6f4e37] my-4 w-[28%] rounded-xl bg-[#6f4e37]  mr-4 ">
+            <div
+              onMouseEnter={() => {
+                dispatch({
+                  type: "Hover-icons",
+                  value: "three",
+                });
+              }}
+              onMouseLeave={() => {
+                dispatch({
+                  type: "Hover-icons",
+                  value: "",
+                });
+              }}
+              className="flex justify-center cursor-pointer items-center border-4 border-[#6f4e37] my-4
+             w-[25%] rounded-xl bg-[#6f4e37]  mr-4 ">
               <div className="cursor-pointer p-2">
-                <p className="text-center">Icons</p>
-                <button className="text-[#ac866d] cursor-pointer font-semibold">
+                <p
+                  className={` flex justify-center mb-6 max-sm:mb-2 text-6xl max-lg:text-4xl max-md:text-6xl max-sm:text-2xl 
+                  transition-all duration-200 ease-in-out ${person.hoverIcons === "three" ? "scale-120" : ""}`}>
+                  ✔️
+                </p>
+                <button className="text-[#ac866d] max-sm:text-[12px] cursor-pointer font-semibold">
                   Deliveried
                 </button>
               </div>
             </div>
           </div>
-          <div className="w-[95%] flex mx-auto items-center rounded-xl bg-[#ffffff90] mt-7 p-4">
+          <div 
+          onMouseEnter={() => {
+                dispatch({
+                  type: "Hover-icons",
+                  value: "Bookmark",
+                });
+              }}
+              onMouseLeave={() => {
+                dispatch({
+                  type: "Hover-icons",
+                  value: "",
+                });
+              }}
+          className="w-[95%] cursor-pointer flex mx-auto items-center rounded-xl bg-[#ffffff90] mt-7 p-4 max-sm:p-2">
             <span>{<BookMarked width={30} height={30} />}</span>
-            <p className="text-2xl ml-4 text-[#6f4e37] font-semibold cursor-default">
+            <p className="text-2xl max-lg:text-[20px] max-sm:text-[12px] ml-4 text-[#6f4e37] 
+            font-semibold cursor-default">
               {" "}
               Your Book marked stuff .
             </p>
+            {person.hoverIcons === "Bookmark" && (
+              <motion.span
+                initial={{ opacity: 0, x: -20 }}
+                whileInView={{
+                  opacity: 1,
+                  x: 0,
+                  transition: { duration: 0.2, delay: 0 },
+                }}
+                viewport={{ once: 1 }}
+                className="flex ml-auto mr-4 text-4xl max-sm:text-2xl text-[#6f4e37]">
+                →
+              </motion.span>
+            )}
           </div>
         </div>
       </div>
@@ -263,7 +348,7 @@ const personalReducer = (state, action) => {
         ...state,
         addressList: [
           ...state.addressList,
-          { id: idc++ , address: action.value },
+          { id: idc++, address: action.value },
         ],
       };
     case "remove-address":
@@ -271,15 +356,19 @@ const personalReducer = (state, action) => {
         ...state,
         addressList: state.addressList.filter((i) => i.id !== action.index),
       };
+    case "Hover-icons":
+      return {
+        ...state,
+        hoverIcons: action.value,
+      };
 
     default:
       throw new Error(`The Unhandled action : ${action.type}`);
   }
 };
 
-
-
 const intiliant = {
+  hoverIcons: "",
   addressList: [],
   adding: false,
   showAddress: false,

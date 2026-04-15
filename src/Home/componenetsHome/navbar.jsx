@@ -15,7 +15,7 @@ export const Navbar = ({ data }) => {
       <div className="fixed flex items-center top-3 inset-0 mx-auto w-[97%] h-25 max-lg:h-20  bg-[#ffffff88] z-50 backdrop-blur-sm border-0 rounded-2xl">
         <button className="flex h-full ml-2 w-fit">
           <img
-            className="w-20 max-sm:w-15 h-20 max-sm:h-15 my-auto transition-all duration-500 ease-in-out hover:rotate-30"
+            className="w-20 max-[430px]:hidden max-sm:w-15 h-20 max-sm:h-15 my-auto transition-all duration-500 ease-in-out hover:rotate-30"
             src="..\..\public\icons-coffee.png"
             alt=""
           />
@@ -33,7 +33,7 @@ export const Navbar = ({ data }) => {
             {<SearchIcon />}
           </button>
           <input
-            className={`${searching ? "w-100 max-lg:w-70 max-md:w-40 max-sm:w-37" : "w-0"} mr-2  pb-1 font-sans text-[#6f4e37] font-semibold focus:outline-0 transition-all duration-300 ease-in-out border-b-4 border-[#6f4e37] text-xl `}
+            className={`${searching ? "w-100 max-lg:w-70 max-md:w-40 max-sm:w-30 " : "w-0"} mr-2  pb-1 font-sans text-[#6f4e37] font-semibold focus:outline-0 transition-all duration-300 ease-in-out border-b-4 border-[#6f4e37] text-xl `}
             type="text"
             placeholder="Searching items"
           />
@@ -60,7 +60,7 @@ export const Navbar = ({ data }) => {
         className={`fixed top-30 max-lg:top-25 right-0 h-full mb-2 w-[40%] max-lg:w-[50%] max-sm:w-[96%]
           bg-[#382206] text-[#ac866d] border-0 rounded-2xl max-sm:left-2
           transform transition-transform duration-500 ease-in-out 
-          ${Ismenu ? "translate-x-0 mr-5 max-lg:mr-4 shadow-2xl/50" : "translate-x-full"} z-100`}>
+          ${Ismenu ? "translate-x-0 mr-5 max-lg:mr-4 shadow-2xl/50" : "translate-x-[120%]"} z-100`}>
         {data.map((item) => (
           <div 
           key={item.id}>
@@ -77,7 +77,7 @@ export const Navbar = ({ data }) => {
               className={`${item.id === 1 ? "mt-7" : ""}  flex pt-3 border-b-2 mx-5 w-[90%] text-[#ac866d] text-2xl font-sans transition-all duration-200 ease-in-out`}>
               <a
                 href="#"
-                className={`text-[#ac866d] flex w-full  text-2xl max-sm:text-4xl font-sans ${OnMenu !== null && OnMenu === item.id ? "translate-x-2" : ""} transition-all duration-200 ease-in-out`}>
+                className={`text-[#ac866d] flex w-full  text-2xl max-sm:text-2xl font-sans ${OnMenu !== null && OnMenu === item.id ? "translate-x-2" : ""} transition-all duration-200 ease-in-out`}>
                 {item.title}
               </a>
               <span
@@ -94,7 +94,7 @@ export const Navbar = ({ data }) => {
                     e.preventDefault()
                   }}
                     href="#"
-                    className={`flex text-[1rem] max-sm:text-2xl h-5 py-0 mt-1 max-sm:mt-3 w-fit px-2 transition-all duration-200 ease-in-out hover:translate-x-1.5 max-sm:hover:translate-y-0 hover:-translate-y-1 hover:text-[1.3rem] max-sm:hover:text-2xl text-[#ac866d] font-sans`}>
+                    className={`flex text-[1rem] max-sm:text-sm h-5 py-0 mt-1 max-sm:mt-1 w-fit px-2 transition-all duration-200 ease-in-out hover:translate-x-1.5 max-sm:hover:translate-y-0 hover:-translate-y-1 hover:text-[1.3rem] max-sm:hover:text-[18px] text-[#ac866d] font-sans`}>
                     {item}
                   </a>
                 ))}
