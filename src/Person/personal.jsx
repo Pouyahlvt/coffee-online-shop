@@ -43,9 +43,9 @@ export const Personal = () => {
           className="absolute w-[80%] h-[65vh] rounded-2xl shadow-2xl/50 z-20 bg-[#ac866d] top-30 inset-0 mx-auto">
           <div className="relative mt-2 pt-10 max-sm:pt-7">
             <p
-              className={`absolute text-2xl text-[#382206]  w-fit px-2 
+              className={`absolute text-2xl max-md:text-xl max-sm:text-[15px] text-[#382206]  w-fit px-2 
         transition-all duration-300 ease-in-out cursor-default max-sm:text-xl     
-        font-bold bottom-12 ml-15 bg-transparent`}>
+        font-bold bottom-12 max-md:bottom-12 ml-15 max-md:ml-7 bg-transparent`}>
               {"Add Your address"}
             </p>
             <input
@@ -55,7 +55,7 @@ export const Personal = () => {
                   value: e.target.value,
                 })
               }
-              className="text-[#382206] font-semibold flex mx-auto w-[90%] h-12 pl-3 rounded-md
+              className="text-[#382206] font-semibold flex mx-auto w-[90%] h-12 max-sm:h-10 pl-3 rounded-md
               border-4 border-[#382206] focus:outline-0"
               type="text"
               placeholder="Write correct address ."
@@ -76,8 +76,8 @@ export const Personal = () => {
                   value: false,
                 })
               }
-              className="w-[20%] flex px-1 py-2 ml-0 mt-7  border-4 
-          border-[#382206] rounded-xl cursor-pointer text-2xl text-[#382206]
+              className="w-[20%] max-sm:w-[35%] flex px-1 py-2 ml-0 mt-7  border-4 
+          border-[#382206] rounded-xl cursor-pointer text-2xl max-md:text-xl max-sm:text-[15px] text-[#382206]
           hover:bg-[#6f4e3798] transition-all duration-200 ease-in-out font-semibold
           justify-center active:scale-98">
               {"←"} Back
@@ -94,8 +94,8 @@ export const Personal = () => {
                     value: false,
                   }));
               }}
-              className="w-[20%] flex px-1 py-2 ml-auto mt-7  border-4 
-          border-[#382206] rounded-xl cursor-pointer text-2xl text-[#382206]
+              className="w-[20%] max-sm:w-[35%] flex px-1 py-2 ml-auto mt-7  border-4 
+          border-[#382206] rounded-xl cursor-pointer text-2xl max-md:text-xl max-sm:text-[15px] text-[#382206]
           hover:bg-[#6f4e3798] transition-all duration-200 ease-in-out font-semibold
           justify-center active:scale-98">
               Add +
@@ -103,8 +103,8 @@ export const Personal = () => {
           </div>
         </motion.div>
       )}
-      <div className="md:flex justify-center max-md:pb-5">
-        <div className="w-[30%] max-md:mx-auto max-md:pt-2 max-md:w-[95%] h-[75vh] mt-30 bg-[#ffffff70]  backdrop-blur-sm mr-4 rounded-2xl ">
+      <div className="md:flex justify-center max-md:pb-5 ">
+        <div className="w-[30%] mx-auto max-md:mx-auto max-md:pt-2 max-md:w-[95%] h-[75vh] mt-30 bg-[#ffffff70]  backdrop-blur-sm mr-4 rounded-2xl ">
           <div className="relative flex w-[95%] my-3  mx-auto items-center h-fit bg-[#ffffff90] rounded-xl ">
             <button className="my-4 ml-2 w-fit bg-transparent left-4 top-4">
               {<User width={30} height={30}/>}
@@ -190,12 +190,16 @@ export const Personal = () => {
               </motion.p>
             )}
             <button
-              onClick={() =>
-                dispatch({
+              onClick={() =>{
+                if(person.addressList.length < 5) {
+                  dispatch({
                   type: "adding",
                   value: true,
                 })
-              }
+                }else {
+                  alert("Your address list is full you can't add more :/")
+                }
+              }}
               className="text-xl text-[#6f4e37] font-semibold ml-4 mb-2 *:cursor-pointer
                hover:text-[#ac866d] transition-all duration-200 ease-in-out cursor-pointer 
                max-lg:text-[18px] max-md:text-xl max-sm:text-[18px]">
@@ -228,7 +232,7 @@ export const Personal = () => {
                   transition-all duration-200 ease-in-out ${person.hoverIcons === "one" ? "scale-120" : ""}`}>
                   ⏳
                 </p>
-                <button className="text-[#ac866d] max-sm:text-[12px] cursor-pointer font-semibold">
+                <button className="flex mx-auto text-[#ac866d] max-sm:text-[12px] cursor-pointer font-semibold">
                   Observe
                 </button>
               </div>
@@ -254,7 +258,7 @@ export const Personal = () => {
                   transition-all duration-200 ease-in-out ${person.hoverIcons === "two" ? "scale-120" : ""}`}>
                   📦
                 </p>
-                <button className="text-[#ac866d] max-sm:text-[12px] cursor-pointer font-semibold">
+                <button className="flex mx-auto text-[#ac866d] max-sm:text-[12px] cursor-pointer font-semibold">
                   Delivery
                 </button>
               </div>
@@ -280,7 +284,7 @@ export const Personal = () => {
                   transition-all duration-200 ease-in-out ${person.hoverIcons === "three" ? "scale-120" : ""}`}>
                   ✔️
                 </p>
-                <button className="text-[#ac866d] max-sm:text-[12px] cursor-pointer font-semibold">
+                <button className="flex mx-auto text-[#ac866d] max-sm:text-[12px] cursor-pointer font-semibold">
                   Deliveried
                 </button>
               </div>
