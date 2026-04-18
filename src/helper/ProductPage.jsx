@@ -29,8 +29,9 @@ export const ProductsPage = ({fakeProducts , header = "Coffee" }) => {
       <div className="w-[95%] h-auto">
         <div className="mt-10 mb-0 w-full h-20 mx-auto flex justify-center bg-[#ac866d] rounded-full border-b-0">
           <div className="w-full h-full bg-[#6f4e37] rounded-b-4xl border-0"></div>
-          <h1 className="text-8xl max-md:text-5xl relative text-center -top-8 w-400 max-md:w-200 text-[#382206] bg-[#ac866d] 
-          border-0 rounded-t-4xl pb-0 px-8 pt-2 tracking-tight font-semibold">
+          <h1 className="text-8xl max-md:text-5xl relative text-center -top-8 w-400 max-md:w-200 max-sm:w-100
+           text-[#382206] bg-[#ac866d] 
+          border-0 rounded-t-4xl pb-0 px-8 max-sm:px-2 pt-2 tracking-tight font-semibold max-sm:text-4xl">
             {header}
           </h1>
           <div className=" w-full h-full bg-[#6f4e37] rounded-b-4xl border-0"></div>
