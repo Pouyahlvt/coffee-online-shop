@@ -2,7 +2,7 @@ import { Navbar } from "../Home/componenetsHome/navbar";
 import { User } from "../helper/User";
 import { MenuData } from "../Data/data";
 import * as Icons from "../helper/iconsFooter";
-import { useReducer } from "react";
+import { useEffect, useReducer , useRef } from "react";
 import { motion } from "framer-motion";
 import { BookMarked } from "../helper/BookMarked";
 
@@ -12,24 +12,24 @@ let idc = 0;
 
 export const Personal = () => {
   const [person, dispatch] = useReducer(personalReducer, intiliant);
-  // const [adding, setAdding] = useState(false);
-  // const [addInput, setAddInput] = useState("");
-  // const [hideAddress, setHideAddress] = useState(true);
-  // const [addresslist, setAddressList] = useState([]);
-  // const [addressId, setAddressid] = useState(0);
+  const inputRef = useRef(null)
 
-  // const handleAdd = () => {
-  //   if (addInput === "") return;
-  //   setAddressList([...addresslist, { id: addressId, address: addInput }]);
-  //   setAdding(false);
-  //   setAddInput("");
-  //   setHideAddress(false);
-  //   setAddressid(addressId + 1);
-  // };
+  useEffect(() => {
+    if(person.adding && inputRef.current) {
+      inputRef.current.focus();
+    }
+  })
 
   return (
     <div className="bg-[#6f4e37] w-full min-h-screen">
       {<Navbar data={MenuData} />}
+      {
+        <Alert
+          dispatch={dispatch}
+          person={person}
+          text={"Your address list is full :/"}
+        />
+      }
       {/* adding section for adding location dont have map yet */}
       {person.adding && (
         <motion.div
@@ -43,12 +43,13 @@ export const Personal = () => {
           className="absolute w-[80%] h-[65vh] rounded-2xl shadow-2xl/50 z-20 bg-[#ac866d] top-30 inset-0 mx-auto">
           <div className="relative mt-2 pt-10 max-sm:pt-7">
             <p
-              className={`absolute text-2xl max-md:text-xl max-sm:text-[15px] text-[#382206]  w-fit px-2 
-        transition-all duration-300 ease-in-out cursor-default max-sm:text-xl     
-        font-bold bottom-12 max-md:bottom-12 ml-15 max-md:ml-7 bg-transparent`}>
+              className={`absolute text-2xl max-md:text-xl max-sm:text-[15px] text-[#382206] w-fit px-2 
+              transition-all duration-300 ease-in-out cursor-default max-sm:text-xl     
+              font-bold bottom-12 max-md:bottom-12 ml-15 max-md:ml-7 bg-transparent`}>
               {"Add Your address"}
             </p>
             <input
+            ref={inputRef}
               onChange={(e) =>
                 dispatch({
                   type: "set-Input",
@@ -107,16 +108,18 @@ export const Personal = () => {
         <div className="w-[30%] mx-auto max-md:mx-auto max-md:pt-2 max-md:w-[95%] h-[75vh] mt-30 bg-[#ffffff70]  backdrop-blur-sm mr-4 rounded-2xl ">
           <div className="relative flex w-[95%] my-3  mx-auto items-center h-fit bg-[#ffffff90] rounded-xl ">
             <button className="my-4 ml-2 w-fit bg-transparent left-4 top-4">
-              {<User width={30} height={30}/>}
+              {<User width={30} height={30} />}
             </button>
-            <p className="text-xl text-[#6f4e37] font-semibold ml-4 cursor-default break-all 
+            <p
+              className="text-xl text-[#6f4e37] font-semibold ml-4 cursor-default break-all 
             max-lg:text-[15px] max-md:text-xl max-sm:text-[17px]">
               PouyaHalavat
             </p>
           </div>
           <div className="relative flex w-[95%] my-3  mx-auto items-center h-fit bg-[#ffffff90] rounded-xl">
             <p className="ml-2 my-2">{<Icons.EmailIcon size="30px" />}</p>
-            <p className="text-xl text-[#6f4e37] font-semibold ml-4 my-2 cursor-default break-all 
+            <p
+              className="text-xl text-[#6f4e37] font-semibold ml-4 my-2 cursor-default break-all 
             max-lg:text-[15px] max-md:text-xl max-sm:text-[17px]">
               CoffeeShop@gmail.com
             </p>
@@ -126,7 +129,8 @@ export const Personal = () => {
           bg-[#ffffff90] rounded-xl transition-all duration-200 ease-in-out `}>
             <div className="flex">
               <p className="ml-2 my-2">{<Icons.LocationIcon size="30px" />}</p>
-              <p className="text-xl text-[#6f4e37] font-semibold ml-4 my-2 cursor-default 
+              <p
+                className="text-xl text-[#6f4e37] font-semibold ml-4 my-2 cursor-default 
               max-lg:text-[15px] max-md:text-xl max-sm:text-[17px]">
                 Your address
               </p>
@@ -156,8 +160,12 @@ export const Personal = () => {
                     }}
                     viewport={{ once: 1 }}
                     className="ml-2 flex pb-2">
-                    <p className="ml-2 mt-2 text-[#382206] max-lg:text-[15px]">◈</p>
-                    <p className="ml-2 mt-2 text-[#382206] max-lg:text-[15px]">{item.address}</p>
+                    <p className="ml-2 mt-2 text-[#382206] max-lg:text-[15px]">
+                      ◈
+                    </p>
+                    <p className="ml-2 mt-2 text-[#382206] max-lg:text-[15px]">
+                      {item.address}
+                    </p>
                     <button
                       onClick={() =>
                         dispatch({
@@ -190,20 +198,31 @@ export const Personal = () => {
               </motion.p>
             )}
             <button
-              onClick={() =>{
-                if(person.addressList.length < 5) {
+              onClick={() => {
+                if (person.addressList.length < 5) {
                   dispatch({
-                  type: "adding",
-                  value: true,
-                })
-                }else {
-                  alert("Your address list is full you can't add more :/")
+                    type: "adding",
+                    value: true,
+                  });
+                } else {
+                  dispatch({
+                    type: "show-alert",
+                    value: true,
+                  });
+                  setTimeout(() => {
+                    dispatch({
+                      type: "show-alert",
+                      value: false,
+                    });
+                  }, 5000);
                 }
               }}
               className="text-xl text-[#6f4e37] font-semibold ml-4 mb-2 *:cursor-pointer
                hover:text-[#ac866d] transition-all duration-200 ease-in-out cursor-pointer 
                max-lg:text-[18px] max-md:text-xl max-sm:text-[18px]">
-              <span className="text-4xl max-lg:text-[30px] max-md:text-4xl max-sm:text-[30px]">+ </span>
+              <span className="text-4xl max-lg:text-[30px] max-md:text-4xl max-sm:text-[30px]">
+                +{" "}
+              </span>
               Add address
             </button>
           </div>
@@ -290,22 +309,23 @@ export const Personal = () => {
               </div>
             </div>
           </div>
-          <div 
-          onMouseEnter={() => {
-                dispatch({
-                  type: "Hover-icons",
-                  value: "Bookmark",
-                });
-              }}
-              onMouseLeave={() => {
-                dispatch({
-                  type: "Hover-icons",
-                  value: "",
-                });
-              }}
-          className="w-[95%] cursor-pointer flex mx-auto items-center rounded-xl bg-[#ffffff90] mt-7 p-4 max-sm:p-2">
+          <div
+            onMouseEnter={() => {
+              dispatch({
+                type: "Hover-icons",
+                value: "Bookmark",
+              });
+            }}
+            onMouseLeave={() => {
+              dispatch({
+                type: "Hover-icons",
+                value: "",
+              });
+            }}
+            className="w-[95%] cursor-pointer flex mx-auto items-center rounded-xl bg-[#ffffff90] mt-7 p-4 max-sm:p-2">
             <span>{<BookMarked width={30} height={30} />}</span>
-            <p className="text-2xl max-lg:text-[20px] max-sm:text-[12px] ml-4 text-[#6f4e37] 
+            <p
+              className="text-2xl max-lg:text-[20px] max-sm:text-[12px] ml-4 text-[#6f4e37] 
             font-semibold cursor-default">
               {" "}
               Your Book marked stuff .
@@ -365,6 +385,11 @@ const personalReducer = (state, action) => {
         ...state,
         hoverIcons: action.value,
       };
+    case "show-alert":
+      return {
+        ...state,
+        alert: action.value,
+      };
 
     default:
       throw new Error(`The Unhandled action : ${action.type}`);
@@ -372,9 +397,34 @@ const personalReducer = (state, action) => {
 };
 
 const intiliant = {
+  alert: false,
   hoverIcons: "",
   addressList: [],
   adding: false,
   showAddress: false,
   addressInput: "",
+};
+
+const Alert = ({ dispatch, person, text }) => {
+  return (
+    <div
+      className={`absolute overflow-hidden shadow-2xl/40 flex justify-center items-center pl-4 rounded-md border-l-4 
+            transition-all duration-200 ease-in-out z-100
+            w-80 h-18 inset-0 top-2.5 mx-auto text-xl border-[#382206] text-[#382206] bg-[#ac866d]
+            ${person.alert ? "translate-y-0" : "-translate-y-[220%]"} 
+        `}>
+      <p className={`wrap-break-word cursor-default font-semibold`}>{text}</p>
+      <button
+        onClick={() => {
+          dispatch({
+            type: "show-alert",
+            value: false,
+          });
+        }}
+        className={`rotate-45 ml-auto mr-2 text-5xl cursor-pointer mb-1.5
+            active:scale-90 transition-all duration-150 ease-in-out`}>
+        +
+      </button>
+    </div>
+  );
 };

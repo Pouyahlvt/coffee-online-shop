@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import { motion } from "framer-motion";
 import { User } from "../../helper/User";
 import { ShoppingBag } from "../../helper/shopBag";
@@ -11,6 +11,32 @@ export const Navbar = ({ data }) => {
   const [searching, setSearching] = useState(false);
   const [OnMenu, setOnMenu] = useState(null);
   const [drop, setDrop] = useState(null);
+  const searchInput1 = useRef(null);
+  const searchInput2 = useRef(null);
+
+  //searching dosent work screen
+
+  // dont scroll
+  useEffect(() => {
+    if (searching) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "unset";
+    }
+
+    return () => {
+      document.body.style.overflow = "unset";
+    };
+  }, [searching]);
+
+  useEffect(() => {
+    if (searchInput1.current && searching) {
+      searchInput1.current.focus();
+    }
+    if (searchInput2.current && searching) {
+      searchInput2.current.focus();
+    }
+  });
 
   return (
     <div
@@ -28,6 +54,7 @@ export const Navbar = ({ data }) => {
           bg-[#ac866d] pt-2">
           <button className="mr-2">{<SearchIcon />}</button>
           <input
+            ref={searchInput2}
             type="text"
             placeholder="Searching items"
             className="mx-auto border-b-4 h-10 px-2 w-full border-[#6f4e37] text-[#6f4e37] text-sm font-semibold 
@@ -71,6 +98,7 @@ export const Navbar = ({ data }) => {
             {<SearchIcon />}
           </button>
           <input
+            ref={searchInput1}
             className={`${searching ? "w-100 max-lg:w-70 max-md:w-40 max-sm:w-34 " : "w-0"} mr-2  pb-1 font-sans
              text-[#6f4e37] font-semibold focus:outline-0 transition-all duration-300 ease-in-out border-b-4
               border-[#6f4e37] text-xl `}

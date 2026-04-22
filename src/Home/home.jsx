@@ -10,17 +10,17 @@ import { Personal } from "../Person/personal.jsx";
 export const Home = () => {
   return (
     <div className="bg-[#6f4e37]">
-      {<Navbar data={MenuData} />}
-      {<Slider slider={dataSlider} />}
-      {<Category />}
-      {<Products />}
-      {<Footer />} 
+     {<Personal/>}
     </div>
   );
 };
 
 {
   /*
-      
+       {<Navbar data={MenuData} />}
+      {<Slider slider={dataSlider} />}
+      {<Category />}
+      {<Products />}
+      {<Footer />} 
   */
 }
