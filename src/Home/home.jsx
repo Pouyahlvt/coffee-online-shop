@@ -6,11 +6,12 @@ import { Products } from "./componenetsHome/Products.jsx";
 import { Footer } from "./componenetsHome/footer.jsx";
 import { LogInPage } from "../Person/LoginPage.jsx";
 import { Personal } from "../Person/personal.jsx";
+import { Payment } from "../Shopping cart/payment.jsx";
 
 export const Home = () => {
   return (
     <div className="bg-[#6f4e37]">
-     {<Personal/>}
+     {<Payment/>}
     </div>
   );
 };
