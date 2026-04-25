@@ -52,7 +52,8 @@ export const ProductsPage = ({fakeProducts , header = "Coffee" }) => {
                 <h2 className="font-semibold w-fit ml-2 mt-4 mb-6 max-md:mb-3 text-4xl max-sm:text-3xl text-[#ac866d] cursor-pointer">
                   {product.name}
                 </h2>
-                <p className="text-xl w-fit max-sm:text-sm break-all cursor-pointer text-[#ac866dcc] mx-2 ">{product.desc}</p>
+                <p className="text-xl w-fit max-sm:text-sm break-all cursor-pointer text-[#ac866dcc] mx-2">{product.desc}</p>
+                <p className="text-xl w-fit max-sm:text-sm break-all cursor-pointer text-[#ac866d] font-semibold mx-2 mt-2">{product.price}</p>
               </div>
             </div>
           ))}

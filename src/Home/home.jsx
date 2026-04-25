@@ -7,21 +7,22 @@ import { Footer } from "./componenetsHome/footer.jsx";
 import { LogInPage } from "../Person/LoginPage.jsx";
 import { Personal } from "../Person/personal.jsx";
 import { Payment } from "../Shopping cart/payment.jsx";
+import { PerProduct } from "../helper/PerProductPage.jsx";
 
 export const Home = () => {
   return (
     <div className="bg-[#6f4e37]">
-     {<Payment/>}
+      {<PerProduct/>}
     </div>
   );
 };
 
 {
   /*
-       {<Navbar data={MenuData} />}
+      {<Navbar data={MenuData} />}
       {<Slider slider={dataSlider} />}
       {<Category />}
       {<Products />}
-      {<Footer />} 
+      {<Footer />}  
   */
 }
