@@ -11,18 +11,19 @@ import { PerProduct } from "../helper/PerProductPage.jsx";
 
 export const Home = () => {
   return (
-    <div className="bg-[#6f4e37]">
-      {<PerProduct/>}
+    <div
+      className="bg-[#6f4e37]">
+      {<Navbar data={MenuData} />}
+      {<Slider slider={dataSlider} />}
+      {<Category />}
+      {<Products />}
+      {<Footer />}
     </div>
   );
 };
 
 {
   /*
-      {<Navbar data={MenuData} />}
-      {<Slider slider={dataSlider} />}
-      {<Category />}
-      {<Products />}
-      {<Footer />}  
+     
   */
 }
