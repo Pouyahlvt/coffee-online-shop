@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { User } from "../../helper/User";
 import { ShoppingBag } from "../../helper/shopBag";
 import { SearchIcon } from "../../helper/searchIcon";
+import { useNavigate } from "react-router-dom";
 
 console.debug(motion);
 
@@ -13,6 +14,7 @@ export const Navbar = ({ data }) => {
   const [drop, setDrop] = useState(null);
   const searchInput1 = useRef(null);
   const searchInput2 = useRef(null);
+  const navigate = useNavigate()
 
   //searching dosent work screen
 
@@ -70,7 +72,12 @@ export const Navbar = ({ data }) => {
       <div
         className="fixed flex items-center top-3 inset-0 mx-auto w-[97%] h-25 max-lg:h-20  bg-[#ffffff88] z-50 
       backdrop-blur-sm border-0 rounded-2xl">
-        <button className="flex h-full ml-2 w-fit">
+        <button 
+        onClick={(e) => {
+          e.preventDefault(),
+          navigate("/")
+        }}
+        className="flex h-full ml-2 w-fit">
           <img
             className="w-20 max-[430px]:hidden max-sm:w-15 h-20 max-sm:h-15 my-auto 
             transition-all duration-500 ease-in-out hover:rotate-30"
@@ -78,10 +85,20 @@ export const Navbar = ({ data }) => {
             alt=""
           />
         </button>
-        <button className="flex h-full ml-4 max-sm:-ml-1 w-fit max-sm:scale-75">
+        <button 
+        onClick={(e) => {
+          e.preventDefault(),
+          navigate("/Person")
+        }}
+        className="flex h-full ml-4 max-sm:-ml-1 w-fit max-sm:scale-75">
           {<User />}
         </button>
-        <button className="flex h-full mx-4 max-sm:-mx-3 w-fit max-sm:scale-75">
+        <button 
+        onClick={(e) => {
+          e.preventDefault(),
+          navigate("/Shopping-cart")
+        }}
+        className="flex h-full mx-4 max-sm:-mx-3 w-fit max-sm:scale-75">
           {<ShoppingBag />}
         </button>
         <div

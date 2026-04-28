@@ -1,23 +1,21 @@
 import "./App.css";
+import { BrowserRouter, Route, Routes, Link } from "react-router-dom";
 import { Home } from "./Home/home";
+import { Payment } from "./Shopping cart/payment";
+import { Personal } from "./Person/personal";
+import { PerProduct } from "./helper/PerProductPage";
+import { fakeProducts } from "./Data/data";
+import { ProductsPage } from "./helper/ProductPage";
 
 export default function App() {
-  return (
-    <>
-      <Home />
-    </>
-  );
+  return (<BrowserRouter>
+  <Routes>
+    <Route path="/" element={<Home/>}/>
+    <Route path="/Shopping-cart" element={<Payment/>}/>
+    <Route path="/Person" element={<Personal/>}/>
+    <Route path="/category/:catId" element={<ProductsPage fakeProducts={fakeProducts}/>}/>
+    <Route path="/Products/:productId" element={<PerProduct products={fakeProducts}/>}/>
+    
+  </Routes>
+  </BrowserRouter>);
 }
-
-// <div className="w-full h-screen flex justify-center items-center bg-zinc-800">
-//   <div className="gap-7">
-//     <h1 className="inline-block mb-20 text-6xl font-sans text-shadow-2xl/40 text-shadow-zinc-100 text-zinc-100">
-//       every things is fine !
-//     </h1>
-//     <button
-//     onClick={() => setCount(count + 1)}
-//     className="flex mx-auto py-2 px-4 bg-zinc-700 text-white border-zinc-800 transition-all duration-200 border-2 hover:border-white rounded-md hover:border-2 font-sans text-2xl">
-//       count : {count}
-//     </button>
-//   </div>
-// </div>

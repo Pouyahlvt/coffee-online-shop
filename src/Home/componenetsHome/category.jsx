@@ -1,7 +1,10 @@
 import { DisappearDivY, DisappearDivScale } from "../../helper/disapearMotion";
 import { CategoryMaker } from "../../helper/CreateCat";
+import { useNavigate } from "react-router-dom";
 
 export const Category = () => {
+  const navigate = useNavigate();
+
   return (
     <div className="pt-25 max-sm:pt-5 w-full min-h-screen bg-transparent">
       <DisappearDivY amount={0.8}>
@@ -13,6 +16,10 @@ export const Category = () => {
       </DisappearDivY>
       <DisappearDivScale amount={0.2}>
         <div
+          onClick={(e) => {
+            e.preventDefault();
+            navigate(`/category/coffee`);
+          }}
           key={"Coffee"}
           className="grid overflow-hidden cursor-pointer mt-10 mx-auto w-[95%] h-70 max-lg:h-50 max-sm:h-40 border-0 shadow-2xl/20
              rounded-2xl active:scale-98 transition-all duration-200 ease-in-out">
@@ -27,16 +34,38 @@ export const Category = () => {
         </div>
       </DisappearDivScale>
       <div className="flex max-sm:grid max-sm:gap-5 mt-10 max-sm:mt-5 mx-auto w-[95%] h-70 max-lg:h-50 max-sm:h-60">
-        <CategoryMaker text={"Tea"} URL="/image Slider/tea-cup.png" />
         <CategoryMaker
+          handleClick={(e) => {
+            e.preventDefault();
+            navigate("/category/tea");
+          }}
+          text={"Tea"}
+          URL="/image Slider/tea-cup.png"
+        />
+        <CategoryMaker
+          handleClick={(e) => {
+            e.preventDefault();
+            navigate("/category/chock");
+          }}
           text={"Choklate"}
           lOr="Right"
           URL="/image Slider/chocklate.png"
         />
       </div>
       <div className="flex max-sm:grid max-sm:gap-5 mt-10 max-sm:mt-5 mx-auto w-[95%] h-70 max-lg:h-50 max-sm:h-60">
-        <CategoryMaker text={"Candy"} URL="/image Slider/candy.jpg" />
         <CategoryMaker
+          handleClick={(e) => {
+            e.preventDefault();
+            navigate("/category/candy");
+          }}
+          text={"Candy"}
+          URL="/image Slider/candy.jpg"
+        />
+        <CategoryMaker
+          handleClick={(e) => {
+            e.preventDefault();
+            navigate("/category/stof");
+          }}
           text={"Stof"}
           lOr="Right"
           URL="/image Slider/mokapot.png"

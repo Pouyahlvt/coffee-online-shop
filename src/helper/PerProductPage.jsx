@@ -1,47 +1,16 @@
 import { useState , useEffect} from "react";
 import { Navbar } from "../Home/componenetsHome/navbar";
 import { MenuData } from "../Data/data";
-
-const fakePrud = {
-  name: "Coffee bean",
-  desc: "Coffee bean not asiabshode 70% arabica , 30% rebusta from colombia , dadash hamid Coffee",
-  price: 500,
-  discount: 33,
-  images: [
-    "/image Slider/image-coffe-5.jpg",
-    "/image Slider/image-coffe-2.jpg",
-    "/image Slider/image-coffe-1.jpg",
-    "/image Slider/image-coffe-3.jpg",
-    "/image Slider/image-coffe-4.jpg",
-  ],
-  detail: [
-    {
-      name: "brand",
-      desc: "Dadash hamid Coffee",
-    },
-    {
-      name: "date make",
-      desc: "12/1/2026",
-    },
-    {
-      name: "date respire",
-      desc: "12/1/2028",
-    },
-    {
-      name: "weight",
-      desc: "500 g",
-    },
-    {
-      name: "country",
-      desc: "colombia",
-    },
-  ],
-};
+import { useParams , useNavigate } from "react-router-dom";
 
 
-export const PerProduct = ({ prud = fakePrud }) => {
+export const PerProduct = ({ products }) => {
   const [pic, setPic] = useState(0);
   const [selpic, setSelpic] = useState(false);
+  const {productId} = useParams();
+  const navigate = useNavigate();
+
+  const product = products.find((p) => (p.slug === productId))
 
   useEffect(() => {
     if (selpic) {
@@ -55,6 +24,19 @@ export const PerProduct = ({ prud = fakePrud }) => {
     };
   }, [selpic]);
 
+  if(!product) {
+    return (
+      <div className="flex justify-center items-center w-full h-screen bg-[#382206]">
+        <div>
+          <p className="flex ml-4 -mt-20 text-6xl text-[#ac866d] cursor-default">{`Product Not Fond :(`}</p>
+        <button 
+        className="flex mx-auto mt-20 text-4xl border-0 rounded-xl bg-[#ac866d70] p-4 cursor-pointer text-[#ac866d]"
+        onClick={() => navigate(-1)}>{`<- Go Back`}</button>
+        </div>
+      </div>
+    )
+  }
+
   return (
     <div className="w-full min-h-screen bg-[#ac866d]">
       <div
@@ -62,7 +44,7 @@ export const PerProduct = ({ prud = fakePrud }) => {
             ${selpic ? "translate-y-0" : "-translate-y-[120%]"}`}>
         <img
           className="w-full max-sm:h-[50vh]  h-full object-cover"
-          src={prud.images[pic]}
+          src={product.images[pic]}
         />
         <p
           onClick={() => setSelpic(false)}
@@ -77,17 +59,17 @@ export const PerProduct = ({ prud = fakePrud }) => {
           className="fixed flex items-center w-[40%] max-md:inset-0 max-md:mt-auto max-md:mb-4 max-lg:mx-auto 
       max-lg:w-[97%] h-[15vh] max-sm:h-[12vh] bottom-4 md:left-4 bg-[#ffffff60] backdrop-blur-md rounded-2xl ">
           <div>
-            {prud.discount > 0 && (
+            {product.discount > 0 && (
               <p className="flex cursor-defult ml-8 max-sm:ml-4 font-semibold text-2xl max-sm:text-xl text-[#382206]">
                 {"$ " +
-                  Math.floor(prud.price - (prud.price / 100) * prud.discount) +
+                  Math.floor(product.price - (product.price / 100) * product.discount) +
                   ".00"}
               </p>
             )}
             <p
               className={`flex  cursor-defult ml-8 font-semibold text-2xl max-sm:text-xl text-[#382206] 
-                    ${prud.discount ? "mt-15 max-sm:mt-12 font-medium text-[17px] max-sm:text-[14px] absolute inset-0 my-auto ml-10 max-sm:ml-8 text-[#38220660] line-through w-fit" : ""}`}>
-              {"$ " + prud.price + ".00"}
+                    ${product.discount > 0 ? "mt-15 max-sm:mt-12 font-medium text-[17px] max-sm:text-[14px] absolute inset-0 my-auto ml-10 max-sm:ml-8 text-[#38220660] line-through w-fit" : ""}`}>
+              {"$ " + product.price + ".00"}
             </p>
           </div>
           <button
@@ -105,13 +87,13 @@ export const PerProduct = ({ prud = fakePrud }) => {
             }}
             className={`w-full mb-4 h-[65%] max-lg:h-[80%] border-0 rounded-md overflow-hidden cursor-pointer`}>
             <img
-              src={prud.images[pic]}
+              src={product.images[pic]}
               className="object-cover w-full h-full"
             />
           </div>
           <div
             className={`flex w-full max-lg:w-[50%] mx-auto h-[10vh] max-lg:h-[7vh] gap-2 border-0 rounded-md overflow-auto`}>
-            {prud.images.map((a, i) => (
+            {product.images.map((a, i) => (
               <div
                 className={`w-[30%] h-full overflow-hidden rounded-md cursor-pointer ${pic === i ? "scale-90 " : " "}
                 transition-all duration-200 ease-in-out`}>
@@ -128,13 +110,13 @@ export const PerProduct = ({ prud = fakePrud }) => {
           className="w-[55%]  h-[75vh]  ml-4 mt-8 p-4 
         max-lg:mx-auto max-lg:w-[97%] max-lg:h-auto max-lg:pb-35">
           <h1 className="cursor-default text-4xl max-sm:text-3xl font-semibold tracking-tighter text-[#382206] ">
-            {prud.name}
+            {product.name}
           </h1>
           <div className="border-y-2 border-[#382206] mt-4 ">
             <p className="cursor-default ml-4 text-xl max-sm:text-[15px] text-[#382206] tracking-tight border-b-2 mt-4 mb-6 pb-6">
-              {prud.desc}
+              {product.desc}
             </p>
-            {prud.detail.map((a) => (
+            {product.detail.map((a) => (
               <div className="flex ml-4 my-4 max-sm:my-2">
                 <p className="ml-2 text-xl font-semibold text-[#382206] max-lg:text-sm">{`${a.name} : ${a.desc}`}</p>
               </div>

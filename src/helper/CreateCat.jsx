@@ -5,6 +5,7 @@ export const CategoryMaker = ({
     lOr = "left",
     URL = "./image Slider/image-coffe-6.jpg",
     text,
+    handleClick = () => {},
   }) => {
     const [mouseOn , setMouseOn] = useState(null)
     const [clickOn , setClickOn] = useState(null)
@@ -12,6 +13,7 @@ export const CategoryMaker = ({
       <DisappearDivScale
         className={`grid overflow-hidden cursor-pointer border-0 rounded-2xl w-[48%] max-sm:w-full h-full mt-4 ${lOr === "left" ? "ml-0" : "ml-auto"} shadow-2xl/50`}>
         <div 
+        onClick={handleClick}
         onMouseEnter={(e) => {e.preventDefault() , setMouseOn(text)}}
         onMouseLeave={(e) => {e.preventDefault() , setMouseOn(null)}}
         onMouseDown={() => {setClickOn(text) , setMouseOn(null)}}
