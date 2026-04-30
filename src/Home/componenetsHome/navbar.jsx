@@ -15,6 +15,10 @@ export const Navbar = ({ data }) => {
   const searchInput1 = useRef(null);
   const searchInput2 = useRef(null);
   const navigate = useNavigate()
+  const user = JSON.parse(localStorage.getItem("user"))
+  const logIn = user?.logIn
+
+  console.log(user)
 
   //searching dosent work screen
 
@@ -87,16 +91,16 @@ export const Navbar = ({ data }) => {
         </button>
         <button 
         onClick={(e) => {
-          e.preventDefault(),
-          navigate("/Person")
+          e.preventDefault();
+          !logIn ? navigate("/Log-In") : navigate(`/Person/${user.username}`)
         }}
         className="flex h-full ml-4 max-sm:-ml-1 w-fit max-sm:scale-75">
           {<User />}
         </button>
         <button 
         onClick={(e) => {
-          e.preventDefault(),
-          navigate("/Shopping-cart")
+          e.preventDefault();
+          !logIn ? navigate("/Log-In") : navigate(`/Shopping-cart/${user.username}`)
         }}
         className="flex h-full mx-4 max-sm:-mx-3 w-fit max-sm:scale-75">
           {<ShoppingBag />}

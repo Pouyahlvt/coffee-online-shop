@@ -7,9 +7,13 @@ import { useParams , useNavigate } from "react-router-dom";
 export const PerProduct = ({ products }) => {
   const [pic, setPic] = useState(0);
   const [selpic, setSelpic] = useState(false);
+  const [user , setUser] = useState(() => {
+    const user = localStorage.getItem('user');
+    return user ? JSON.parse(user) : []; 
+  })
   const {productId} = useParams();
   const navigate = useNavigate();
-
+  
   const product = products.find((p) => (p.slug === productId))
 
   useEffect(() => {
@@ -18,11 +22,16 @@ export const PerProduct = ({ products }) => {
     } else {
       document.body.style.overflow = "unset";
     }
-
     return () => {
       document.body.style.overflow = "unset";
     };
   }, [selpic]);
+
+  useEffect(() => {
+    if (user) {
+      localStorage.setItem('user', JSON.stringify(user));
+    }
+  }, [user]);
 
   if(!product) {
     return (
@@ -73,6 +82,10 @@ export const PerProduct = ({ products }) => {
             </p>
           </div>
           <button
+          onClick={(e) => {
+            e.preventDefault();
+            setUser({...user , shopBag: [...user.shopBag, product]})
+          }}
             className="w-[40%] flex justify-center ml-auto text-xl max-sm:text-[15px] font-semibold text-[#6f4e37] bg-[#ac866d] 
                 mr-4 py-4 border-0 rounded-xl transition-all duration-200 ease-in-out hover:bg-[#ac866d70] cursor-pointer active:scale-98">
             Add Bucket

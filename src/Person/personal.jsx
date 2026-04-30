@@ -2,23 +2,35 @@ import { Navbar } from "../Home/componenetsHome/navbar";
 import { User } from "../helper/User";
 import { MenuData } from "../Data/data";
 import * as Icons from "../helper/iconsFooter";
-import { useEffect, useReducer , useRef } from "react";
+import { useEffect, useReducer, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { BookMarked } from "../helper/BookMarked";
+import { useNavigate } from "react-router-dom";
 
 console.debug(motion);
 
 let idc = 0;
 
 export const Personal = () => {
+  const inputRef = useRef(null);
+  const [user, setUser] = useState(() => {
+    const userData = localStorage.getItem("user");
+    return userData ? JSON.parse(userData) : null;
+  });
+  const navigate = useNavigate();
+
   const [person, dispatch] = useReducer(personalReducer, intiliant);
-  const inputRef = useRef(null)
 
   useEffect(() => {
-    if(person.adding && inputRef.current) {
+    if (person.adding && inputRef.current) {
       inputRef.current.focus();
     }
-  })
+  });
+
+  useEffect(() => {
+    if (user) {
+      localStorage.setItem("user", JSON.stringify(user));
+    }
+  }, [user]);
 
   return (
     <div className="bg-[#6f4e37] w-full min-h-screen">
@@ -49,7 +61,7 @@ export const Personal = () => {
               {"Add Your address"}
             </p>
             <input
-            ref={inputRef}
+              ref={inputRef}
               onChange={(e) =>
                 dispatch({
                   type: "set-Input",
@@ -85,10 +97,12 @@ export const Personal = () => {
             </button>
             <button
               onClick={() => {
-                (dispatch({
-                  type: "add-address",
-                  value: person.addressInput,
-                  index: person.addressList.length,
+                (setUser({
+                  ...user,
+                  address: [
+                    ...user.address,
+                    { id: idc++, address: person.addressInput },
+                  ],
                 }),
                   dispatch({
                     type: "adding",
@@ -113,7 +127,7 @@ export const Personal = () => {
             <p
               className="text-xl text-[#6f4e37] font-semibold ml-4 cursor-default break-all 
             max-lg:text-[15px] max-md:text-xl max-sm:text-[17px]">
-              PouyaHalavat
+              {user.username}
             </p>
           </div>
           <div className="relative flex w-[95%] my-3  mx-auto items-center h-fit bg-[#ffffff90] rounded-xl">
@@ -121,7 +135,7 @@ export const Personal = () => {
             <p
               className="text-xl text-[#6f4e37] font-semibold ml-4 my-2 cursor-default break-all 
             max-lg:text-[15px] max-md:text-xl max-sm:text-[17px]">
-              CoffeeShop@gmail.com
+              {user.email}
             </p>
           </div>
           <div
@@ -134,7 +148,7 @@ export const Personal = () => {
               max-lg:text-[15px] max-md:text-xl max-sm:text-[17px]">
                 Your address
               </p>
-              {person.addressList.length !== 0 && (
+              {user.address.length !== 0 && (
                 <button
                   onClick={() =>
                     dispatch({
@@ -150,7 +164,7 @@ export const Personal = () => {
             </div>
             {!person.showAddress && (
               <>
-                {person.addressList.map((item, i) => (
+                {user.address.map((item, i) => (
                   <motion.div
                     initial={{ opacity: 0, y: -20 }}
                     whileInView={{
@@ -159,6 +173,7 @@ export const Personal = () => {
                       transition: { duration: 0.2, delay: i * 0.2 },
                     }}
                     viewport={{ once: 1 }}
+                    id={i}
                     className="ml-2 flex pb-2">
                     <p className="ml-2 mt-2 text-[#382206] max-lg:text-[15px]">
                       ◈
@@ -168,9 +183,9 @@ export const Personal = () => {
                     </p>
                     <button
                       onClick={() =>
-                        dispatch({
-                          type: "remove-address",
-                          index: item.id,
+                        setUser({
+                          ...user,
+                          address: user.address.filter((a) => a.id !== item.id),
                         })
                       }
                       className="ml-auto text-[#382206] mr-4 cursor-pointer">
@@ -184,7 +199,7 @@ export const Personal = () => {
                 ))}
               </>
             )}
-            {person.addressList.length === 0 && (
+            {user.address.length === 0 && (
               <motion.p
                 initial={{ opacity: 0, y: -20 }}
                 whileInView={{
@@ -199,7 +214,7 @@ export const Personal = () => {
             )}
             <button
               onClick={() => {
-                if (person.addressList.length < 5) {
+                if (user.address.length < 5) {
                   dispatch({
                     type: "adding",
                     value: true,
@@ -310,25 +325,30 @@ export const Personal = () => {
             </div>
           </div>
           <div
+            onClick={(e) => {
+              e.preventDefault();
+              navigate("/");
+              localStorage.removeItem("user");
+            }}
             onMouseEnter={() => {
               dispatch({
                 type: "Hover-icons",
                 value: "Bookmark",
               });
             }}
-            onMouseLeave={() => {
+            onMouseLeave={(e) => {
+              e.preventDefault();
               dispatch({
                 type: "Hover-icons",
                 value: "",
               });
             }}
             className="w-[95%] cursor-pointer flex mx-auto items-center rounded-xl bg-[#ffffff90] mt-7 p-4 max-sm:p-2">
-            <span>{<BookMarked width={30} height={30} />}</span>
+            <span className="text-4xl">👋🏻</span>
             <p
               className="text-2xl max-lg:text-[20px] max-sm:text-[12px] ml-4 text-[#6f4e37] 
             font-semibold cursor-default">
-              {" "}
-              Your Book marked stuff .
+              {` Log out ${""} :(`}
             </p>
             {person.hoverIcons === "Bookmark" && (
               <motion.span
@@ -390,6 +410,8 @@ const personalReducer = (state, action) => {
         ...state,
         alert: action.value,
       };
+    case "paylod":
+      return action.payload;
 
     default:
       throw new Error(`The Unhandled action : ${action.type}`);
@@ -399,7 +421,6 @@ const personalReducer = (state, action) => {
 const intiliant = {
   alert: false,
   hoverIcons: "",
-  addressList: [],
   adding: false,
   showAddress: false,
   addressInput: "",

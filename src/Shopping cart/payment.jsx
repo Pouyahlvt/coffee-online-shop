@@ -1,50 +1,36 @@
 import { Navbar } from "../Home/componenetsHome/navbar";
 import { MenuData } from "../Data/data";
-import { useReducer } from "react";
+import { useReducer , useMemo, useState , useEffect} from "react";
 import { ShoppingBag } from "../helper/shopBag";
-
-const random = (a) => {
-  return `${Math.floor(Math.random() * a)}`;
-};
-const fakeDeli = Array.from({ length: 6 }, (_, i) => ({
-  TotalPrice: `${random(1500)}.00 $`,
-  id: i + 1,
-  date: `${random(30)}/${random(12)}/2026 `,
-}));
 
 export const Payment = () => {
   const [state, dispatch] = useReducer(payReducer, intiliant);
+  const [user , setUser] = useState(() => {
+    const user = localStorage.getItem('user');
+    return user ? JSON.parse(user) : []; 
+  })
 
-  const fakePud = [
-    {
-      id: 1,
-      name: `Coffee 50/50`,
-      desc: "This is a fucking fake product dadash hamid :)",
-      price: "20.00 $",
-      img: "./public/image Slider/candy.jpg",
-    },
-    {
-      id: 2,
-      name: `Coffee 70/30`,
-      desc: "This is a fucking fake product dadash hamid :)",
-      price: "70.00 $",
-      img: "./public/image Slider/candy.jpg",
-    },
-    {
-      id: 3,
-      name: `Candy`,
-      desc: "This is a fucking fake product dadash hamid :)",
-      price: "10.00 $",
-      img: "./public/image Slider/candy.jpg",
-    },
-    {
-      id: 4,
-      name: `Tea`,
-      desc: "This is a fucking fake product dadash hamid :)",
-      price: "50.00 $",
-      img: "./public/image Slider/candy.jpg",
-    },
-  ];
+  const {totalPrice, totalDiscount, grandTotal} = useMemo(() => {
+    let totalPrice = 0;
+    let totalDiscount = 0;
+
+    user.shopBag.forEach((prud) => {
+      const discountAmount = Math.floor((prud.price * (prud.discount || 0)) / 100);
+      totalPrice += Math.floor(prud.price);
+      totalDiscount += discountAmount; 
+    })
+
+    const grandTotal = Math.floor(totalPrice - totalDiscount);
+
+    return {totalPrice , totalDiscount, grandTotal};
+  }, [user.shopBag])
+
+  useEffect(() => {
+    if (user) {
+      localStorage.setItem('user', JSON.stringify(user));
+    }
+  }, [user]);
+
   return (
     <div className="w-full min-h-screen bg-[#6f4e37] ">
       {<Navbar data={MenuData} />}
@@ -109,26 +95,28 @@ export const Payment = () => {
         className={`absolute inset-0 mt-44 md:flex max-md:overflow-y-scroll scrollbar-hide w-[97%] h-[70vh] mx-auto border-0 rounded-2xl bg-[#ffffff85] p-4
         ${state.page === "shopping" ? "translate-x-0" : "-translate-x-[150%]"} transition-all duration-300 ease-in-out`}>
         <div className="w-[23%] max-md:w-full h-full max-md:h-fit max-md:mb-12 bg-[#ac866d] border-0 rounded-xl p-4 shadow-2xl/30">
-          <div className="w-full h-fit border-2 max-md:flex max-sm:grid max-sm:grid-cols-2 max-md:items-center 
+          <div
+            className="w-full h-fit border-2 max-md:flex max-sm:grid max-sm:grid-cols-2 max-md:items-center 
           border-[#382206] rounded-md pb-4 max-md:pb-2">
             <p className="mx-4 max-md:mx-2 py-2 px-4 text-xl max-lg:text-sm max-md:text-xl max-sm:text-sm text-[#382206] font-semibold border-b-2 max-md:border-0 border-[#38220650]">
-              Count : {"2"}
+              Count : {user.shopBag.length}
             </p>
             <p className="mx-4 max-md:mx-2 py-2 px-4 text-xl max-lg:text-sm max-md:text-xl max-sm:text-sm text-[#382206] font-semibold border-b-2 max-md:border-0 border-[#38220650]">
-              sum : {"$$$"}
+              {`sum : $ ${totalPrice}.00`}
             </p>
             <p className="mx-4 max-md:mx-2 py-2 px-4 text-xl max-lg:text-sm max-md:text-xl max-sm:text-sm text-[#382206] font-semibold border-b-2 max-md:border-0 border-[#38220650]">
-              Discount : {"$$$"}
+              {`discount : $ ${totalDiscount}.00`}
             </p>
-            <p className="mx-4 max-md:mx-2 py-2 px-4 text-2xl max-lg:text-sm max-md:text-xl max-sm:text-sm
+            <p
+              className="mx-4 max-md:mx-2 py-2 px-4 text-2xl max-lg:text-sm max-md:text-xl max-sm:text-sm
              text-[#382206] font-semibold">
-              Total : {"$$$"}
+              {`Total : $ ${grandTotal}.00`}
             </p>
           </div>
           <button
-            className="w-full h-15 max-sm:h-10 mt-4 text-2xl max-sm:text-xl text-[#ac866d] font-semibold border-4  border-[#382206] 
+            className="w-full h-15 max-sm:h-10 mt-4 text-2xl max-sm:text-xl text-[#ac866d] font-semibold border-0
             rounded-md flex justify-center items-center bg-[#382206] cursor-pointer active:scale-97 
-            transition-all duration-100 ease-in-out shadow-2xl/30">
+            transition-all duration-200 ease-in-out shadow-2xl/30 hover:bg-[#422c0f]">
             Go Pay :/
           </button>
         </div>
@@ -141,28 +129,47 @@ export const Payment = () => {
               {"Shopping Bag :)"}
             </p>
           </div>
-          {fakePud.map((a) => (
+          {user.shopBag.map((a) => (
             <div
               id={a.id}
               className="flex w-full h-[20vh] max-sm:h-[15vh] border-0 rounded-xl bg-[#382206] mt-4 p-2">
               <div className="w-[25%] h-full overflow-hidden border-0 rounded-md cursor-pointer">
-                <img src={a.img} className="object-cover w-full h-full" />
+                <img
+                  src={a.images[a.GrandImg]}
+                  className="object-cover w-full h-full"
+                />
               </div>
               <div className="ml-4 pl-2">
-                <p className="text-3xl max-sm:text-[15px] text-[#ac866d] font-semibold cursor-default">
+                <p className="text-2xl max-sm:text-[15px] text-[#ac866d] font-semibold cursor-default">
                   {a.name}
                 </p>
-                <p className="text-xl max-sm:text-[10px] text-[#ac866d70] cursor-default">
+                <p className="text-sm max-sm:text-[10px] text-[#ac866d70] cursor-default">
                   {a.desc}
                 </p>
-                <p className="text-xl max-sm:text-sm text-[#ac866d] font-semibold cursor-default">
-                  {a.price}
-                </p>
+                <div className="flex mt-2">
+                  {a.discount > 0 && (
+                    <p
+                    className={`text-xl max-sm:text-sm text-[#ac866d] font-semibold cursor-default mr-4 max-sm:mr-2`}>
+                    {`$ ${Math.floor(a.price - ((a.discount * a.price) / 100))}.00`}
+                  </p>
+                  )}
+
+                  <p
+                    className={` max-sm:text-sm  font-semibold cursor-default 
+                    ${a.discount > 0 ? "text-[#ac866d60] line-through text-sm my-auto" : "text-xl text-[#ac866d]"}`}>
+                    {`$ ${a.price}.00`}
+                  </p>
+                </div>
               </div>
               <div className="ml-auto h-full flex items-baseline">
-                <p className="text-6xl max-sm:text-4xl text-[#ac866d] font-semibold cursor-pointer rotate-45">
+                <button 
+                onClick={(e) => {
+                  e.preventDefault();
+                  setUser({...user , shopBag : user.shopBag.filter((U) => U.id !== a.id)})
+                }}
+                className="text-6xl max-sm:text-4xl text-[#ac866d] font-semibold cursor-pointer rotate-45">
                   +
-                </p>
+                </button>
               </div>
             </div>
           ))}
@@ -172,7 +179,7 @@ export const Payment = () => {
         className={`absolute inset-0 mt-44 flex w-[97%] h-[70vh] mx-auto border-0 rounded-2xl bg-[#ffffff85] p-4
         ${state.page === "delivered" ? "translate-x-0" : "-translate-x-[150%]"} transition-all duration-300 ease-in-out p-4`}>
         <div className="w-full h-full grid grid-cols-6 max-xl:grid-cols-4 max-lg:grid-cols-3 max-md:grid-cols-2 max-sm:grid-cols-1 bg-[#382206] border-0 rounded-xl p-4 overflow-y-scroll scrollbar-hide gap-4">
-          {fakeDeli.map((a) => (
+          {user.delivered.map((a) => (
             <div
               id={a.id}
               onMouseEnter={() => {

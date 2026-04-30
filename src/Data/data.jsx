@@ -52,7 +52,7 @@ const fakeProductsCoffee = Array.from({ length: 30 }, (_, i) => ({
   name: `coffee ${i + 1}`,
   slug: `Coffee-${i + 1}`,
   desc: "This for seeing the app is working or not and seeing how page is look like .",
-  GrandImg: random(4) ,
+  GrandImg: random(4),
   images: [
     "/image Slider/image-coffe-5.jpg",
     "/image Slider/image-coffe-2.jpg",
@@ -92,7 +92,7 @@ const fakeProductsTea = Array.from({ length: 30 }, (_, i) => ({
   name: `Tea ${i + 1}`,
   slug: `Tea-${i + 1}`,
   desc: "This for seeing the app is working or not and seeing how page is look like .",
-  GrandImg: random(4) ,
+  GrandImg: random(4),
   images: [
     "/image Slider/image-coffe-5.jpg",
     "/image Slider/image-coffe-2.jpg",
@@ -132,7 +132,7 @@ const fakeProductsChock = Array.from({ length: 30 }, (_, i) => ({
   name: `Chocklate ${i + 1}`,
   slug: `Chocklate-${i + 1}`,
   desc: "This for seeing the app is working or not and seeing how page is look like .",
-  GrandImg: random(4) ,
+  GrandImg: random(4),
   images: [
     "/image Slider/image-coffe-5.jpg",
     "/image Slider/image-coffe-2.jpg",
@@ -172,7 +172,7 @@ const fakeProductsCandy = Array.from({ length: 30 }, (_, i) => ({
   name: `Candy ${i + 1}`,
   slug: `Candy-${i + 1}`,
   desc: "This for seeing the app is working or not and seeing how page is look like .",
-  GrandImg: random(4) ,
+  GrandImg: random(4),
   images: [
     "/image Slider/image-coffe-5.jpg",
     "/image Slider/image-coffe-2.jpg",
@@ -212,7 +212,7 @@ const fakeProductsStof = Array.from({ length: 30 }, (_, i) => ({
   name: `Stof ${i + 1}`,
   slug: `Stof-${i + 1}`,
   desc: "This for seeing the app is working or not and seeing how page is look like .",
-  GrandImg: random(4) ,
+  GrandImg: random(4),
   images: [
     "/image Slider/image-coffe-5.jpg",
     "/image Slider/image-coffe-2.jpg",
@@ -254,13 +254,20 @@ export const fakeProducts = [
   ...fakeProductsStof,
 ];
 
+const fakeDeli = Array.from({ length: 6 }, (_, i) => ({
+  TotalPrice: `${random(1500)}.00 $`,
+  id: i + 1,
+  date: `${random(30)}/${random(12)}/2026 `,
+}));
+
 export const fakeUser = Array.from({ length: 6 }, (_, i) => ({
   id: i + 1,
   slug: `${names[i] + i}`,
-  name: `${names[i]}`,
-  password: `${names[i]} + 1234`,
-  email: `${names[i]}@email.com`,
-  address: {},
-  shopBag: {},
-  delivered: {},
+  username: `${names[i]}`,
+  password: `${names[i]}1234`,
+  email: `${names[i]}@gmail.com`,
+  logIn: true,
+  address: [],
+  shopBag: [fakeProductsCoffee[0], fakeProductsCoffee[3]],
+  delivered: fakeDeli,
 }));
