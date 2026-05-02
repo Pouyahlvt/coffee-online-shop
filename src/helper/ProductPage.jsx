@@ -3,7 +3,7 @@ import { Navbar } from "../Home/componenetsHome/navbar";
 import { MenuData } from "../Data/data";
 import { useNavigate, useParams } from "react-router-dom";
 
-export const ProductsPage = ({ fakeProducts, header = "Coffee" }) => {
+export const ProductsPage = ({ fakeProducts, header }) => {
   const navigate = useNavigate();
   const { catId } = useParams();
   const topRef = useRef(null);
@@ -53,7 +53,7 @@ export const ProductsPage = ({ fakeProducts, header = "Coffee" }) => {
               className="text-8xl max-md:text-5xl relative text-center -top-8 w-400 max-md:w-200 max-sm:w-100
            text-[#382206] bg-[#ac866d] 
           border-0 rounded-t-4xl pb-0 px-8 max-sm:px-2 pt-2 tracking-tight font-semibold max-sm:text-4xl">
-              {header}
+              {header ? header : showProducts[0].cat}
             </h1>
             <div className=" w-full h-full bg-[#6f4e37] rounded-b-4xl border-0"></div>
           </div>

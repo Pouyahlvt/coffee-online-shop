@@ -18,23 +18,6 @@ export const Navbar = ({ data }) => {
   const user = JSON.parse(localStorage.getItem("user"))
   const logIn = user?.logIn
 
-  console.log(user)
-
-  //searching dosent work screen
-
-  // dont scroll
-  useEffect(() => {
-    if (searching) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "unset";
-    }
-
-    return () => {
-      document.body.style.overflow = "unset";
-    };
-  }, [searching]);
-
   useEffect(() => {
     if (searchInput1.current && searching) {
       searchInput1.current.focus();
@@ -182,17 +165,17 @@ export const Navbar = ({ data }) => {
               ${drop !== null && drop === item.id ? "mt-2 min-h-[calc(100%+10px)]" : ""} transition-all duration-200 ease-in-out`}>
               {drop !== null &&
                 drop === item.id &&
-                item.dropDown.map((item) => (
-                  <a
+                item.dropDown.map((drop) => (
+                  <h2
                     onClick={(e) => {
                       e.preventDefault();
+                      navigate(`/category/${item.title}`)
                     }}
-                    href="#"
                     className={`flex text-[1rem] max-sm:text-sm h-5 py-0 mt-1 max-sm:mt-1 w-fit px-2 
                     transition-all duration-200 ease-in-out hover:translate-x-1.5 max-sm:hover:translate-y-0 
                     hover:-translate-y-1 hover:text-[1.3rem] max-sm:hover:text-[18px] text-[#ac866d] font-sans`}>
-                    {item}
-                  </a>
+                    {drop}
+                  </h2>
                 ))}
             </div>
           </div>

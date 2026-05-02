@@ -48,7 +48,7 @@ export const dataSlider = [
 
 const fakeProductsCoffee = Array.from({ length: 30 }, (_, i) => ({
   id: i + 1,
-  cat: "coffee",
+  cat: "Coffee",
   name: `coffee ${i + 1}`,
   slug: `Coffee-${i + 1}`,
   desc: "This for seeing the app is working or not and seeing how page is look like .",
@@ -88,7 +88,7 @@ const fakeProductsCoffee = Array.from({ length: 30 }, (_, i) => ({
 
 const fakeProductsTea = Array.from({ length: 30 }, (_, i) => ({
   id: i + 1,
-  cat: "tea",
+  cat: "Tea",
   name: `Tea ${i + 1}`,
   slug: `Tea-${i + 1}`,
   desc: "This for seeing the app is working or not and seeing how page is look like .",
@@ -128,7 +128,7 @@ const fakeProductsTea = Array.from({ length: 30 }, (_, i) => ({
 
 const fakeProductsChock = Array.from({ length: 30 }, (_, i) => ({
   id: i + 1,
-  cat: "chock",
+  cat: "Chocklate",
   name: `Chocklate ${i + 1}`,
   slug: `Chocklate-${i + 1}`,
   desc: "This for seeing the app is working or not and seeing how page is look like .",
@@ -168,7 +168,7 @@ const fakeProductsChock = Array.from({ length: 30 }, (_, i) => ({
 
 const fakeProductsCandy = Array.from({ length: 30 }, (_, i) => ({
   id: i + 1,
-  cat: "candy",
+  cat: "Candy",
   name: `Candy ${i + 1}`,
   slug: `Candy-${i + 1}`,
   desc: "This for seeing the app is working or not and seeing how page is look like .",
@@ -208,7 +208,7 @@ const fakeProductsCandy = Array.from({ length: 30 }, (_, i) => ({
 
 const fakeProductsStof = Array.from({ length: 30 }, (_, i) => ({
   id: i + 1,
-  cat: "stof",
+  cat: "Stof",
   name: `Stof ${i + 1}`,
   slug: `Stof-${i + 1}`,
   desc: "This for seeing the app is working or not and seeing how page is look like .",

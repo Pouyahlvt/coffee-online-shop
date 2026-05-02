@@ -18,7 +18,7 @@ export const Category = () => {
         <div
           onClick={(e) => {
             e.preventDefault();
-            navigate(`/category/coffee`);
+            navigate(`/category/Coffee`);
           }}
           key={"Coffee"}
           className="grid overflow-hidden cursor-pointer mt-10 mx-auto w-[95%] h-70 max-lg:h-50 max-sm:h-40 border-0 shadow-2xl/20
@@ -37,7 +37,7 @@ export const Category = () => {
         <CategoryMaker
           handleClick={(e) => {
             e.preventDefault();
-            navigate("/category/tea");
+            navigate("/category/Tea");
           }}
           text={"Tea"}
           URL="/image Slider/tea-cup.png"
@@ -45,7 +45,7 @@ export const Category = () => {
         <CategoryMaker
           handleClick={(e) => {
             e.preventDefault();
-            navigate("/category/chock");
+            navigate("/category/Chocklate");
           }}
           text={"Choklate"}
           lOr="Right"
@@ -56,7 +56,7 @@ export const Category = () => {
         <CategoryMaker
           handleClick={(e) => {
             e.preventDefault();
-            navigate("/category/candy");
+            navigate("/category/Candy");
           }}
           text={"Candy"}
           URL="/image Slider/candy.jpg"
@@ -64,7 +64,7 @@ export const Category = () => {
         <CategoryMaker
           handleClick={(e) => {
             e.preventDefault();
-            navigate("/category/stof");
+            navigate("/category/Stof");
           }}
           text={"Stof"}
           lOr="Right"
