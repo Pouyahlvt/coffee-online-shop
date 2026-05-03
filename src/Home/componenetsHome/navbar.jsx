@@ -4,6 +4,8 @@ import { User } from "../../helper/User";
 import { ShoppingBag } from "../../helper/shopBag";
 import { SearchIcon } from "../../helper/searchIcon";
 import { useNavigate } from "react-router-dom";
+import { fakeProducts } from "../../Data/data";
+import { div } from "framer-motion/client";
 
 console.debug(motion);
 
@@ -12,11 +14,16 @@ export const Navbar = ({ data }) => {
   const [searching, setSearching] = useState(false);
   const [OnMenu, setOnMenu] = useState(null);
   const [drop, setDrop] = useState(null);
+  const [search, setSearch] = useState("");
   const searchInput1 = useRef(null);
   const searchInput2 = useRef(null);
-  const navigate = useNavigate()
-  const user = JSON.parse(localStorage.getItem("user"))
-  const logIn = user?.logIn
+  const navigate = useNavigate();
+  const user = JSON.parse(localStorage.getItem("user"));
+  const logIn = user?.logIn;
+
+  const searchedItem = fakeProducts.filter((item) =>
+    item.cat.toLowerCase().includes(search.toLowerCase()),
+  );
 
   useEffect(() => {
     if (searchInput1.current && searching) {
@@ -39,76 +46,138 @@ export const Navbar = ({ data }) => {
             transition: { duration: 0.2, delay: 0 },
           }}
           viewport={{ once: 1 }}
-          className="overflow-hidden sm:hidden fixed flex items-center w-full h-25 z-70 border-0 rounded-b-2xl 
-          bg-[#ac866d] pt-2">
-          <button className="mr-2">{<SearchIcon />}</button>
-          <input
-            ref={searchInput2}
-            type="text"
-            placeholder="Searching items"
-            className="mx-auto border-b-4 h-10 px-2 w-full border-[#6f4e37] text-[#6f4e37] text-sm font-semibold 
+          className={`overflow-hidden lg:hidden fixed items-center w-full h-25 z-70 border-0 rounded-b-2xl 
+          bg-[#ac866d] pt-2 ${search.length >= 1 ? "h-fit" : ""}`}>
+          <div className="flex h-full w-full items-center pb-2">
+            <button className="mr-2">{<SearchIcon />}</button>
+            <input
+              ref={searchInput2}
+              value={search}
+              onChange={(a) => {
+                (setSearch(a.target.value));
+              }}
+              type="text"
+              placeholder="Searching items"
+              className="mx-auto border-b-4 h-10 px-2 w-full border-[#6f4e37] text-[#6f4e37] text-sm sm:text-xl font-semibold 
             outline-0"
-          />
-          <button
-            onClick={() => setSearching(false)}
-            className="text-6xl text-[#6f4e37] rotate-45 ml-2 cursor-pointer">
-            +
-          </button>
+            />
+            <button
+              onClick={() => {setSearching(false), setSearch("")}}
+              className="text-6xl text-[#6f4e37] rotate-45 ml-2 cursor-pointer">
+              +
+            </button>
+          </div>
+          <div className="w-full h-fit my-2 bg-[#ac866d]">
+            {search.length >= 1 && (
+              <div
+                className="max-h-[50vh] overflow-y-auto 
+              [&::-webkit-scrollbar]:w-2
+              [&::-webkit-scrollbar]:mr-1
+            [&::-webkit-scrollbar-track]:bg-[#ac866d]
+            [&::-webkit-scrollbar-thumb]:bg-[#6f4e3775]
+              [&::-webkit-scrollbar-thumb]:rounded-full">
+                {searchedItem.map((item, i) => (
+                  <div
+                    id={i}
+                    className="w-[90%] relative flex py-2 ml-4 pl-4 border-b-2 text-[#6f4e37] text-xl max-sm:text-xl max-sm:py-2">
+                    <h2 className="font-semibold">{item.name}</h2>
+                  </div>
+                ))}
+              </div>
+            )}
+            {
+              (searchedItem.length < 1) && (
+                <div className="w-full h-fit my-2 bg-[#ac866d]">
+                  <p className="text-center font-semibold text-xl text-[#6f4e37] sm:mb-4 max-sm:text-sm">No item found :/</p>
+                </div>
+              )
+            }
+          </div>
         </motion.div>
       )}
       <div
         className="fixed flex items-center top-3 inset-0 mx-auto w-[97%] h-25 max-lg:h-20  bg-[#ffffff88] z-50 
       backdrop-blur-sm border-0 rounded-2xl">
-        <button 
-        onClick={(e) => {
-          e.preventDefault(),
-          navigate("/")
-        }}
-        className="flex h-full ml-2 w-fit">
+        <button
+          onClick={(e) => {
+            (e.preventDefault(), navigate("/"));
+          }}
+          className="flex h-full ml-2 w-fit">
           <img
-            className="w-20 max-[430px]:hidden max-sm:w-15 h-20 max-sm:h-15 my-auto 
+            className="w-20 h-20 max-sm:h-10 max-sm:w-10 my-auto 
             transition-all duration-500 ease-in-out hover:rotate-30"
             src="..\..\public\icons-coffee.png"
             alt=""
           />
         </button>
-        <button 
-        onClick={(e) => {
-          e.preventDefault();
-          !logIn ? navigate("/Log-In") : navigate(`/Person/${user.username}`)
-        }}
-        className="flex h-full ml-4 max-sm:-ml-1 w-fit max-sm:scale-75">
+        <button
+          onClick={(e) => {
+            e.preventDefault();
+            !logIn ? navigate("/Log-In") : navigate(`/Person/${user.username}`);
+          }}
+          className="flex h-full ml-4 max-sm:-ml-1 w-fit max-sm:scale-75">
           {<User />}
         </button>
-        <button 
-        onClick={(e) => {
-          e.preventDefault();
-          !logIn ? navigate("/Log-In") : navigate(`/Shopping-cart/${user.username}`)
-        }}
-        className="flex h-full mx-4 max-sm:-mx-3 w-fit max-sm:scale-75">
+        <button
+          onClick={(e) => {
+            e.preventDefault();
+            !logIn
+              ? navigate("/Log-In")
+              : navigate(`/Shopping-cart/${user.username}`);
+          }}
+          className="flex h-full mx-4 max-sm:-mx-3 w-fit max-sm:scale-75">
           {<ShoppingBag />}
         </button>
         <div
-          className={`flex grow justify-center items-center mx-auto w-fit h-full`}>
+          className={`relative flex grow justify-center items-center mx-auto w-fit h-full`}>
           <h1
-            className={`${searching ? "hidden" : "max-sm:hidden"} mx-2 w-fit flex text-3xl max-md:-ml-8 
+            className={`${searching ? "lg:hidden max-sm:hidden" : "max-sm:hidden"} mx-2 w-fit flex text-3xl max-md:-ml-8 
             max-sm:text-xl font-bold justify-items-center font-sans text-[#6f4e37] 
             transition-all duration-500 ease-in-out`}>
             Coffee
           </h1>
           <button
-            onClick={() => setSearching(!searching)}
-            className="flex h-full  mr-4 max-sm:mr-0  max-sm:-ml-6 max-sm:scale-75 w-fit items-center">
+            onClick={() => {setSearching(!searching), setSearch("")}}
+            className="flex h-full  mr-4 max-sm:ml-0 max-sm:scale-75 w-fit max-sm:w-10 items-center">
             {<SearchIcon />}
           </button>
           <input
             ref={searchInput1}
-            className={`${searching ? "w-100 max-lg:w-70 max-md:w-40 max-sm:w-34 " : "w-0"} mr-2  pb-1 font-sans
+            value={search}
+            onChange={(a) => setSearch(a.target.value)}
+            className={`${searching ? "w-100 max-lg:w-0 " : "w-0"} mr-2  pb-1 font-sans
              text-[#6f4e37] font-semibold focus:outline-0 transition-all duration-300 ease-in-out border-b-4
               border-[#6f4e37] text-xl `}
             type="text"
             placeholder="Searching items"
           />
+          {searching && (
+            <div className={`w-115 h-fit absolute inset-0 mx-auto mt-25 backdrop-blur-xl bg-[#ffffff88] z-50 
+            border-0 rounded-b-2xl ${search.length >= 1 ? "pb-4" : "pb-0"}`}>
+              {(search.length >= 1) && (
+                <div
+                className="max-h-[34vh] overflow-y-auto
+              [&::-webkit-scrollbar]:w-2
+              [&::-webkit-scrollbar]:mr-1
+            [&::-webkit-scrollbar-track]:bg-transparent
+            [&::-webkit-scrollbar-thumb]:bg-[#6f4e3775]
+              [&::-webkit-scrollbar-thumb]:rounded-full">
+                {searchedItem.map((item, i) => (
+                  <div
+                  onClick={() => navigate(`/Products/${item.slug}`)}
+                    id={i}
+                    className="w-[90%] relative flex py-2 ml-4 pl-4 hover:pl-8 border-b-2 text-[#6f4e37] text-xl 
+                    max-sm:text-xl max-sm:py-2 cursor-pointer transition-all duration-200 ease-in" >
+                    <h2 className="font-semibold">{item.name}</h2>
+                  </div>
+                ))}
+                {(searchedItem.length < 1) && (
+                  <h2 className="text-center font-semibold text-2xl text-[#6f4e37] ">No item founded :/</h2>
+                )} 
+              </div>
+              )}
+            </div>
+          )}
         </div>
         {/* ---  Menu Stof is here ^_^ --- */}
         <button
@@ -169,7 +238,7 @@ export const Navbar = ({ data }) => {
                   <h2
                     onClick={(e) => {
                       e.preventDefault();
-                      navigate(`/category/${item.title}`)
+                      navigate(`/category/${item.title}`);
                     }}
                     className={`flex text-[1rem] max-sm:text-sm h-5 py-0 mt-1 max-sm:mt-1 w-fit px-2 
                     transition-all duration-200 ease-in-out hover:translate-x-1.5 max-sm:hover:translate-y-0 
