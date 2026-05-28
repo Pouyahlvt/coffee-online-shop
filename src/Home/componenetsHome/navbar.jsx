@@ -5,7 +5,6 @@ import { ShoppingBag } from "../../helper/shopBag";
 import { SearchIcon } from "../../helper/searchIcon";
 import { useNavigate } from "react-router-dom";
 import { fakeProducts } from "../../Data/data";
-import { div } from "framer-motion/client";
 
 console.debug(motion);
 
