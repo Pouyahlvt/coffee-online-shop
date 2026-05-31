@@ -90,13 +90,13 @@ export const Footer = () => {
           <p className="ml-7 -mt-5 mb-5 text-4xl max-sm:text-2xl text-[#ac866d] font-sans font-light tracking-tighter">
             About Me
           </p>
-          {<Information text="Linked In Page" icon={<Linkedin />} />}
-          {<Information text="Github" icon={<Icon.GithubIcon size="20px" />} />}
+          <a href="https://www.linkedin.com/in/pouya-halavat-phlvt" target="blank">{<Information text="Linked In Page" icon={<Linkedin />} />}</a>
+          <a href="https://github.com/Pouyahlvt/coffee-online-shop.git" target="blank">{<Information text="Github" icon={<Icon.GithubIcon size="20px" />} />}</a>
           {<Information text="pouyahalavat@gmail.com" icon={<Icon.EmailIcon size="20px" />} />}
         </div>
         <div className="w-[40%] pt-8 max-sm:pt-6">
           {<Information text="@Pouya-Halavat" icon={<Icon.InstagramIcon size="20px" />} />}
-          {<Information text="PouyaPortfolio.com" icon={<Globe />} />}
+          <a href="http://portfolio-pouyahalavat.vercel.app/" target="blank">{<Information text="Portfolio" icon={<Globe />} />}</a>
         </div>
       </div>
     </div>
